@@ -19,7 +19,7 @@ git -C "$root/curobo" checkout --detach d64c4b005459db10c5dd867d8b30a87d5bda9bdb
 "$py" -m pip install --no-build-isolation "$root/curobo"
 mkdir -p "$root/data/evaluation"
 git clone --no-checkout https://github.com/SJTU-DeepVisionLab/RoboInF.git "$root/RoboInF"
-git -C "$root/RoboInF" checkout --detach fa162e107f0dc725fd4539e9a1d3a5d0e3fcdd93
+git -C "$root/RoboInF" checkout --detach ca694f81088a5b7871a1b7d6cc9ca075d3af87cd
 cp -R "$root/RoboInF/third_party/robotwin" "$root/RoboTwin"
 ln -s "$assets" "$root/RoboTwin/assets"
 (cd "$root/RoboTwin" && sha256sum -c "$root/RoboInF/roboinf_benchmark/robotwin.sha256")

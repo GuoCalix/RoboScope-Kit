@@ -28,14 +28,12 @@ to its identifier and `ROBOSCOPE_ROBOINF_JUDGE` to a judge executable.
 The latter receives one argument (a native prediction JSONL path), and writes
 one JSON object on stdout containing `case_id`, `domain`, `task_success`,
 `instruction_success`, and `prediction_sha256` binding its decision to the
-exact executed actions. Send diagnostics to stderr. For joint-action Place
-Bottle, Orient Fan, Select Switch, Press Buttons in Order and Sort Blocks in
-Order predictions, the builder installs the public judge at
+exact executed actions. Send diagnostics to stderr. For all eight joint-action
+tasks, the builder installs the public judge at
 `/path/to/new/runtime/replay-judge.sh`. See the upstream
-[physics checker](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/fa162e1/docs/physics-checker.md)
-and [replay receipts and both-domain scene checks](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/fa162e1/reports/joint-replay-smoke).
-The public judge does not yet score predictions for the other three tasks or
-EEF actions; do not use it for a full scored run.
+[physics checker](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/ca694f8/docs/physics-checker.md)
+and [replay receipts and both-domain scene checks](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/ca694f8/reports/joint-replay-smoke).
+The public judge does not yet score EEF actions.
 
 Each task uses the pinned native horizon and 250 passive steps, even on early
 success. Reset supplies the instruction at the first observation. The worker
@@ -64,6 +62,13 @@ uses [four hash-selected cases per task](review-sample-v1.json) in both domains.
 Round five repeats round one from scratch on the Kit and released native
 (`af9d8d5`) paths. The 160 rollouts are a separate workload from the historical
 861-case comparison below. Approval of the sample size is not a test result.
+
+`run_review.py {kit,native} --round N [--task DATASET_TASK] -- ...` selects
+the frozen case IDs **after** the corresponding CLI validates the release table.
+Use the appropriate interpreter for each CLI, passing the usual evaluation
+arguments after `--` (omit the `run` verb for native). No evaluator predicates,
+policy calls, action limits, or simulator steps are replaced. Use fresh output
+paths for each invocation, including round five.
 
 The [GR00T N1.7 C2C 30K SFT checkpoint](https://huggingface.co/JGuo666/GR00T-N1.7-RoboInF-C2C-30K/tree/8ef7a7426ebdf97c4b1e732a67a9e26e0677fbcd) (training batch size 64) was
 evaluated with `--eval-mode strict --replicas 8 --concurrency 24` at Kit
