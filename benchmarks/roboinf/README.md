@@ -58,14 +58,16 @@ python -m roboscope_kit.runtime.benchmark --benchmark roboinf --self-test \
 
 Set `ROBOINF_EVALUATION_DIR` before building to reuse downloaded evaluation
 tables; the same release hashes are verified. On headless NVIDIA hosts where
-SAPIEN cannot find a rendering device, expose the driver graphics libraries
-and set `VK_ICD_FILENAMES` **before** self-test or evaluation. Point it at a
-Vulkan driver manifest, not the GLVND `egl_vendor.d/10_nvidia.json`. For
-example, for the pinned SAPIEN wheel with the NVIDIA EGL driver available:
+SAPIEN cannot find a rendering device, point `VK_ICD_FILENAMES` at a Vulkan
+driver manifest that loads the NVIDIA EGL library before self-test or
+evaluation. The `nvidia_icd.json` manifests in the driver and the SAPIEN wheel
+name `libGLX_nvidia.so.0`, which fails without a display. This manifest worked
+on an RTX 4090D with driver 580:
 
 ```sh
-export VK_ICD_FILENAMES=$("$RT/sim-env/bin/python" -c \
-  'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("sapien").origin).parent / "vulkan_library/nvidia_icd.json")')
+printf '%s\n' '{"file_format_version":"1.0.1","ICD":{"library_path":"libEGL_nvidia.so.0","api_version":"1.4.312"}}' \
+  > "$RT/nvidia_egl_icd.json"
+export VK_ICD_FILENAMES="$RT/nvidia_egl_icd.json"
 ```
 
 ## Run and score
