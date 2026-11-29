@@ -166,3 +166,5 @@ work can be removed safely. The [maintainer's independent RTX 4090D measurements
 also attributed about half of scored latency to replay. They are supporting
 evidence, not an A/B on this machine. In particular, a K=1 RoboInF timing
 is not comparable to a many-worker RoboTwin/StarVLA suite time.
+
+The [shadow recorder follow-up](SHADOW.md) tests the first proposal against independent replay.

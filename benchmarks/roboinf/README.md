@@ -111,3 +111,5 @@ This diagnostic writes `shadow/<case_id>.json`, then runs the configured
 independent replay judge as usual. A missing or disagreeing receipt fails
 the case. Nothing from the recorder is sent to the policy. Leave the variable
 unset (or `0`) for ordinary evaluation.
+
+See [the paired shadow results and time-to-judgment comparison](SHADOW.md).

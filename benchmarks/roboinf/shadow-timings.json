@@ -1,0 +1,80 @@
+[
+  {
+    "formal": false,
+    "arm": "replay",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 173.22736195195466,
+    "independent_replay_s": 89.19891153695062,
+    "total_including_audit_s": 173.22736318502575
+  },
+  {
+    "formal": false,
+    "arm": "live",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 92.477780577261,
+    "independent_replay_s": 89.93899422790855,
+    "total_including_audit_s": 182.41677377931774
+  },
+  {
+    "formal": false,
+    "arm": "live",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 91.72074564127252,
+    "independent_replay_s": 87.14942906890064,
+    "total_including_audit_s": 178.87017380539328
+  },
+  {
+    "formal": false,
+    "arm": "replay",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 172.7632422465831,
+    "independent_replay_s": 89.30012984992936,
+    "total_including_audit_s": 172.76324340794235
+  },
+  {
+    "formal": false,
+    "arm": "replay",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 177.36747065000236,
+    "independent_replay_s": 88.69779481459409,
+    "total_including_audit_s": 177.36747173406184
+  },
+  {
+    "formal": false,
+    "arm": "live",
+    "case_id": "442513135eb12ff5e7cef319",
+    "domain": "test_random",
+    "task_success": false,
+    "instruction_success": false,
+    "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+    "actions": 400,
+    "time_to_judgment_s": 93.44934627506882,
+    "independent_replay_s": 87.97025297395885,
+    "total_including_audit_s": 181.41959835914895
+  }
+]
