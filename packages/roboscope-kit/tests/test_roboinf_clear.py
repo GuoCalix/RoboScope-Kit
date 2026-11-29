@@ -100,3 +100,44 @@ def test_invalid_records(bad):
         new[0]["instruction_success"] = 0
     with pytest.raises(ValueError):
         compare({"0": "a", "1": "b"}, old, new)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("case_id", "other"),
+        ("domain", "test"),
+        ("task_success", True),
+        ("task_success", 0),
+        ("instruction_success", True),
+        ("action_count", 399),
+        ("passive_steps", 249),
+        ("physics_steps", 250),
+        ("samples", 123),
+        ("prediction_sha256", "other"),
+        ("protocol", "other"),
+        ("task", "place_fan"),
+    ],
+)
+def test_shadow_cannot_replace_or_contradict_independent_replay(field, value):
+    from roboscope_kit.runtime.benchmarks.roboinf.worker import check_shadow
+
+    decision = dict(
+        case_id="a",
+        domain="test_random",
+        task_success=False,
+        instruction_success=False,
+        prediction_sha256="test-hash",
+    )
+    shadow = dict(
+        decision,
+        task="place_bottle",
+        protocol="roboinf.paper_table.origin_archive.v2",
+        action_count=400,
+        passive_steps=250,
+        samples=1001,
+        physics_steps=1000,
+    )
+    check_shadow(shadow, decision, "place_bottle", 400)
+    with pytest.raises(ValueError, match="Shadow rollout"):
+        check_shadow({**shadow, field: value}, decision, "place_bottle", 400)

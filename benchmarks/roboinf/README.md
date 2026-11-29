@@ -104,3 +104,10 @@ The [scored-episode profile](THROUGHPUT.md) separates GR00T inference, SAPIEN
 initialization, camera observations, action execution and the public replay
 for one frozen Place Bottle case. It is a latency baseline, not a full-suite
 throughput result.
+
+To check the live simulator's judgments as well, set `ROBOSCOPE_ROBOINF_SHADOW=1`
+on a runtime built from this branch. Use a new output directory and `--run-cache off`.
+This diagnostic writes `shadow/<case_id>.json`, then runs the configured
+independent replay judge as usual. A missing or disagreeing receipt fails
+the case. Nothing from the recorder is sent to the policy. Leave the variable
+unset (or `0`) for ordinary evaluation.

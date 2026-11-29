@@ -4,6 +4,7 @@ The simulator interpreter does not import the Kit.
 """
 
 import argparse
+import hashlib
 import json
 import socket
 from multiprocessing.connection import Connection
@@ -27,6 +28,7 @@ def main():
     parser.add_argument("--domain", choices=("test", "test_random"), required=True)
     parser.add_argument("--action-spec", choices=(JOINT.name,), default=JOINT.name)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--shadow-receipt", type=Path)
     args = parser.parse_args()
     scenes, cases = load_suite(args.data, args.domain, verify_release=True)
     case = cases[args.case]
@@ -41,6 +43,7 @@ def main():
             env.close()
         return
     out = Path(args.output).resolve()
+    receipt_path = args.shadow_receipt.resolve() if args.shadow_receipt else None
     with Connection(socket.socket(fileno=args.fd).detach()) as channel:
 
         class Policy:
@@ -70,16 +73,26 @@ def main():
                     np.asarray(msgpack.unpackb(channel.recv_bytes())), args.action_spec
                 )
 
-        row = run_case(
+        inputs = (
             case,
             scenes[case["task"], case["scene_id"]],
             args.domain,
             environment_factory(root),
             Policy(),
-            seed=0,
         )
-        with out.open("x", encoding="utf-8") as stream:
-            stream.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
+        if receipt_path:
+            from shadow import run_with_recorder
+
+            row, receipt = run_with_recorder(*inputs, seed=0)
+        else:
+            row = run_case(*inputs, seed=0)
+        raw = (json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n").encode()
+        with out.open("xb") as stream:
+            stream.write(raw)
+        if receipt_path:
+            receipt["prediction_sha256"] = hashlib.sha256(raw).hexdigest()
+            with receipt_path.open("x", encoding="utf-8") as stream:
+                print(json.dumps(receipt, allow_nan=False), file=stream)
         channel.send_bytes(msgpack.packb(["done", row["action_count"]]))
 
 

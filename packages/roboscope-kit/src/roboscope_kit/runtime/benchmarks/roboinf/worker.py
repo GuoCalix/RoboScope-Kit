@@ -13,6 +13,21 @@ from roboscope_kit.runtime.benchmark import EvaluationRecord, WorkerLoop, WorkRe
 from .rollout import run_case
 
 
+def check_shadow(receipt, decision, task, steps):
+    flags = ("task_success", "instruction_success")
+    if (
+        any(receipt[k] != decision[k] for k in ("case_id", "domain", "prediction_sha256", *flags))
+        or any(type(receipt[k]) is not bool for k in flags)
+        or receipt["task"] != task
+        or receipt["protocol"] != "roboinf.paper_table.origin_archive.v2"
+        or receipt["action_count"] != steps
+        or receipt["passive_steps"] != 250
+        or receipt["physics_steps"] <= 250
+        or receipt["samples"] != receipt["physics_steps"] + 1
+    ):
+        raise ValueError(f"Shadow rollout differs from replay or endpoint: {decision['case_id']}")
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in (
@@ -29,17 +44,22 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--worker-id", type=int, required=True)
     p.add_argument("--method", required=True)
+    p.add_argument("--shadow", action="store_true")
     p.add_argument("--domain", choices=("test", "test_random"), required=True)
     p.add_argument("--action-spec", choices=("joint14_absolute",), required=True)
     args = p.parse_args()
     predictions = args.output / "predictions"
     predictions.mkdir(parents=True, exist_ok=True)
+    shadows = args.output / "shadow"
+    if args.shadow:
+        shadows.mkdir(parents=True, exist_ok=True)
     with PolicyClient(args.policy_socket) as client:
 
         def evaluate(item):
             started = time.monotonic()
             cid, task = item.item_id, item.group_id
             output = predictions / f"{cid}.jsonl"
+            shadow_path = shadows / f"{cid}.json"
             steps = run_case(
                 client,
                 [
@@ -59,6 +79,7 @@ def main():
                     args.method,
                     "--output",
                     str(output),
+                    *(["--shadow-receipt", str(shadow_path)] if args.shadow else []),
                 ],
                 task,
             )
@@ -71,6 +92,8 @@ def main():
                 or any(type(decision[k]) is not bool for k in ("task_success", "instruction_success"))
             ):
                 raise ValueError(f"Invalid checker receipt for {cid}")
+            if args.shadow:
+                check_shadow(json.loads(shadow_path.read_bytes()), decision, task, steps)
             tr = decision["task_success"]
             record = EvaluationRecord(cid, tr, steps, time.monotonic() - started, {"task": task, **decision})
             return WorkResult(cid, task, args.worker_id, (record,))

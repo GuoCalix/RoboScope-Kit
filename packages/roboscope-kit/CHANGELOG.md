@@ -2,6 +2,11 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
+## 0.8.0b101 - 2026-11-29
+
+- Add an opt-in RoboInF rollout recorder for comparing in-simulator judgments with independent replay.
+  The replay judge remains mandatory and authoritative.
+
 ## 0.8.0b100 - 2026-11-29
 
 - Add RoboInF `test` and `test_random` (all eight tasks, 861 cases each) with absolute joint14 actions, scored

@@ -45,6 +45,9 @@ class Adapter:
             raise ValueError("Set ROBOSCOPE_ROBOINF_METHOD to the policy identifier")
         if not judge or not os.access(judge, os.X_OK):
             raise ValueError("Configure an authorized ROBOSCOPE_ROBOINF_JUDGE executable")
+        shadow = os.environ.get("ROBOSCOPE_ROBOINF_SHADOW", "0")
+        if shadow not in {"0", "1"}:
+            raise ValueError("ROBOSCOPE_ROBOINF_SHADOW must be 0 or 1")
         m = self.manifest
         args = {
             "python": m.runtime_path("python"),
@@ -67,6 +70,7 @@ class Adapter:
                 "-m",
                 "roboscope_kit.runtime.benchmarks.roboinf.worker",
                 *(arg for k, v in args.items() for arg in ("--" + k, str(v))),
+                *(("--shadow",) if shadow == "1" else ()),
             ),
             env={
                 "CUDA_VISIBLE_DEVICES": str(context.gpu_device),
