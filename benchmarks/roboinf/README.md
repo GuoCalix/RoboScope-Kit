@@ -97,3 +97,10 @@ To reproduce the sampled comparison, `run_review.py {kit,native} --round N
 For full judgment exports, `compare_clear.py --cases test-cases.jsonl
 --baseline native.jsonl --candidate kit.jsonl [--domain test_random]` requires
 each expected case exactly once and zero paired TR/JR disagreements.
+
+## Profiling
+
+The [scored-episode profile](THROUGHPUT.md) separates GR00T inference, SAPIEN
+initialization, camera observations, action execution and the public replay
+for one frozen Place Bottle case. It is a latency baseline, not a full-suite
+throughput result.

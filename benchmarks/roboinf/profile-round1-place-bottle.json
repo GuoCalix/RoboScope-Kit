@@ -1,0 +1,469 @@
+{
+  "date_utc": "2026-11-29",
+  "kit": "596b5ba4a9a7634f341051c45f4155da01be2bc3",
+  "roboinf": "ca694f81088a5b7871a1b7d6cc9ca075d3af87cd",
+  "checkpoint": "JGuo666/GR00T-N1.7-RoboInF-C2C-30K@8ef7a7426ebdf97c4b1e732a67a9e26e0677fbcd",
+  "round": 1,
+  "seed": 0,
+  "domain": "test_random",
+  "task": "place_bottle",
+  "case_id": "442513135eb12ff5e7cef319",
+  "runs": [
+    {
+      "label": "profile1",
+      "worker_record": {
+        "record_id": "442513135eb12ff5e7cef319",
+        "success": false,
+        "steps": 400,
+        "elapsed_s": 197.4730037287809,
+        "metadata": {
+          "task": "place_bottle",
+          "case_id": "442513135eb12ff5e7cef319",
+          "domain": "test_random",
+          "task_success": false,
+          "instruction_success": false,
+          "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+        }
+      },
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "kit_phase_timings_s": {
+        "policy_load_s": 7.919500580057502,
+        "runtime_prepare_s": 0.40207511372864246,
+        "evaluation_s": 197.68199284235016
+      },
+      "kit_completion_event": {
+        "completed_items": 1,
+        "elapsed_s": 198.18125371914357,
+        "episodes": 1,
+        "episodes_per_s": 0.005045885931356401,
+        "failures": 1,
+        "state": "complete",
+        "steps_per_s": 2.0183543725425603,
+        "success_rate": 0.0,
+        "successes": 0,
+        "total_episodes": 1,
+        "total_steps": 400,
+        "type": "complete"
+      },
+      "prediction_write_to_queue_completion_s": 101.864628451
+    },
+    {
+      "label": "baseline1",
+      "worker_record": {
+        "record_id": "442513135eb12ff5e7cef319",
+        "success": false,
+        "steps": 400,
+        "elapsed_s": 179.06250126240775,
+        "metadata": {
+          "task": "place_bottle",
+          "case_id": "442513135eb12ff5e7cef319",
+          "domain": "test_random",
+          "task_success": false,
+          "instruction_success": false,
+          "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+        }
+      },
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "kit_phase_timings_s": {
+        "policy_load_s": 7.826969043817371,
+        "runtime_prepare_s": 0.40459272312000394,
+        "evaluation_s": 179.278937718831
+      },
+      "kit_completion_event": {
+        "completed_items": 1,
+        "elapsed_s": 179.74824898689985,
+        "episodes": 1,
+        "episodes_per_s": 0.0055633365311551965,
+        "failures": 1,
+        "state": "complete",
+        "steps_per_s": 2.2253346124620785,
+        "success_rate": 0.0,
+        "successes": 0,
+        "total_episodes": 1,
+        "total_steps": 400,
+        "type": "complete"
+      },
+      "prediction_write_to_queue_completion_s": 89.776553875
+    },
+    {
+      "label": "baseline2",
+      "worker_record": {
+        "record_id": "442513135eb12ff5e7cef319",
+        "success": false,
+        "steps": 400,
+        "elapsed_s": 175.83588264184073,
+        "metadata": {
+          "task": "place_bottle",
+          "case_id": "442513135eb12ff5e7cef319",
+          "domain": "test_random",
+          "task_success": false,
+          "instruction_success": false,
+          "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+        }
+      },
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "kit_phase_timings_s": {
+        "policy_load_s": 7.8434984581544995,
+        "runtime_prepare_s": 0.40203855419531465,
+        "evaluation_s": 175.91800453979522
+      },
+      "kit_completion_event": {
+        "completed_items": 1,
+        "elapsed_s": 176.42521023890004,
+        "episodes": 1,
+        "episodes_per_s": 0.00566812417933857,
+        "failures": 1,
+        "state": "complete",
+        "steps_per_s": 2.2672496717354282,
+        "success_rate": 0.0,
+        "successes": 0,
+        "total_episodes": 1,
+        "total_steps": 400,
+        "type": "complete"
+      },
+      "prediction_write_to_queue_completion_s": 90.952561129
+    },
+    {
+      "label": "baseline3",
+      "worker_record": {
+        "record_id": "442513135eb12ff5e7cef319",
+        "success": false,
+        "steps": 400,
+        "elapsed_s": 176.23689918080345,
+        "metadata": {
+          "task": "place_bottle",
+          "case_id": "442513135eb12ff5e7cef319",
+          "domain": "test_random",
+          "task_success": false,
+          "instruction_success": false,
+          "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+        }
+      },
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "kit_phase_timings_s": {
+        "policy_load_s": 12.776615264825523,
+        "runtime_prepare_s": 0.40206948993727565,
+        "evaluation_s": 176.41505488101393
+      },
+      "kit_completion_event": {
+        "completed_items": 1,
+        "elapsed_s": 176.96460632700473,
+        "episodes": 1,
+        "episodes_per_s": 0.005650847481626615,
+        "failures": 1,
+        "state": "complete",
+        "steps_per_s": 2.260338992650646,
+        "success_rate": 0.0,
+        "successes": 0,
+        "total_episodes": 1,
+        "total_steps": 400,
+        "type": "complete"
+      },
+      "prediction_write_to_queue_completion_s": 92.641571551
+    }
+  ],
+  "cprofile": {
+    "rollout": {
+      "profiled_s": 95.25152669600051,
+      "functions": [
+        {
+          "file": "envs/_base_task.py",
+          "line": 390,
+          "function": "load_robot",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 0.00016409400000000002,
+          "cumulative_s": 27.788284987
+        },
+        {
+          "file": "envs/_base_task.py",
+          "line": 425,
+          "function": "_update_render",
+          "calls": 32052,
+          "primitive_calls": 32052,
+          "self_s": 0.354204697,
+          "cumulative_s": 1.2024198990000001
+        },
+        {
+          "file": "envs/camera/camera.py",
+          "line": 273,
+          "function": "update_picture",
+          "calls": 20,
+          "primitive_calls": 20,
+          "self_s": 15.723112662,
+          "cumulative_s": 15.723112662
+        },
+        {
+          "file": "motion_gen.py",
+          "line": 1868,
+          "function": "warmup",
+          "calls": 4,
+          "primitive_calls": 4,
+          "self_s": 0.001953593,
+          "cumulative_s": 23.297422448000003
+        },
+        {
+          "file": "original_sim_case.py",
+          "line": 50,
+          "function": "reset",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 3.256e-05,
+          "cumulative_s": 0.0009465010000000001
+        },
+        {
+          "file": "original_sim_case.py",
+          "line": 55,
+          "function": "predict",
+          "calls": 20,
+          "primitive_calls": 20,
+          "self_s": 0.0034465470000000003,
+          "cumulative_s": 3.0729781110000003
+        },
+        {
+          "file": "planner.py",
+          "line": 351,
+          "function": "TOPP",
+          "calls": 800,
+          "primitive_calls": 800,
+          "self_s": 0.020319005,
+          "cumulative_s": 5.8788896
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 49,
+          "function": "__init__",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 5.758000000000001e-06,
+          "cumulative_s": 5.758000000000001e-06
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 57,
+          "function": "step",
+          "calls": 31482,
+          "primitive_calls": 31482,
+          "self_s": 0.034784739,
+          "cumulative_s": 7.880296611
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 66,
+          "function": "__init__",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 0.000138638,
+          "cumulative_s": 54.414024073
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 110,
+          "function": "observe",
+          "calls": 20,
+          "primitive_calls": 20,
+          "self_s": 0.001297147,
+          "cumulative_s": 15.999378954
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 124,
+          "function": "execute",
+          "calls": 400,
+          "primitive_calls": 400,
+          "self_s": 0.006145234,
+          "cumulative_s": 21.314604583
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 128,
+          "function": "settle",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 8.564500000000001e-05,
+          "cumulative_s": 0.023628982
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 133,
+          "function": "close",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 8.194e-06,
+          "cumulative_s": 0.000268004
+        }
+      ]
+    },
+    "replay": {
+      "profiled_s": 98.07226177000034,
+      "functions": [
+        {
+          "file": "envs/_base_task.py",
+          "line": 390,
+          "function": "load_robot",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 0.00020475700000000002,
+          "cumulative_s": 31.235443300000004
+        },
+        {
+          "file": "envs/_base_task.py",
+          "line": 425,
+          "function": "_update_render",
+          "calls": 32052,
+          "primitive_calls": 32052,
+          "self_s": 0.366377387,
+          "cumulative_s": 1.212486321
+        },
+        {
+          "file": "envs/camera/camera.py",
+          "line": 273,
+          "function": "update_picture",
+          "calls": 20,
+          "primitive_calls": 20,
+          "self_s": 15.279147283,
+          "cumulative_s": 15.279147283
+        },
+        {
+          "file": "motion_gen.py",
+          "line": 1868,
+          "function": "warmup",
+          "calls": 4,
+          "primitive_calls": 4,
+          "self_s": 0.001942881,
+          "cumulative_s": 26.673989144
+        },
+        {
+          "file": "planner.py",
+          "line": 351,
+          "function": "TOPP",
+          "calls": 800,
+          "primitive_calls": 800,
+          "self_s": 0.020869418,
+          "cumulative_s": 5.749671153
+        },
+        {
+          "file": "roboinf_benchmark/checker/__init__.py",
+          "line": 9,
+          "function": "judgment_record",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 1.2639e-05,
+          "cumulative_s": 0.15231381500000002
+        },
+        {
+          "file": "roboinf_benchmark/checker/replay.py",
+          "line": 41,
+          "function": "capture",
+          "calls": 31483,
+          "primitive_calls": 31483,
+          "self_s": 1.885821745,
+          "cumulative_s": 4.250546604
+        },
+        {
+          "file": "roboinf_benchmark/checker/replay.py",
+          "line": 82,
+          "function": "finish",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 4.4473000000000006e-05,
+          "cumulative_s": 0.00043929600000000004
+        },
+        {
+          "file": "roboinf_benchmark/checker/replay.py",
+          "line": 159,
+          "function": "replay",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 0.003964427,
+          "cumulative_s": 97.74402082200001
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 49,
+          "function": "__init__",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 2.815e-06,
+          "cumulative_s": 2.815e-06
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 57,
+          "function": "step",
+          "calls": 31482,
+          "primitive_calls": 31482,
+          "self_s": 0.063084366,
+          "cumulative_s": 12.340553098
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 66,
+          "function": "__init__",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 9.966e-05,
+          "cumulative_s": 56.303254014000004
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 110,
+          "function": "observe",
+          "calls": 20,
+          "primitive_calls": 20,
+          "self_s": 0.000998615,
+          "cumulative_s": 15.507003326000001
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 124,
+          "function": "execute",
+          "calls": 400,
+          "primitive_calls": 400,
+          "self_s": 0.004750072,
+          "cumulative_s": 25.701811995
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 128,
+          "function": "settle",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 8.254100000000001e-05,
+          "cumulative_s": 0.053165427
+        },
+        {
+          "file": "roboinf_benchmark/robotwin.py",
+          "line": 133,
+          "function": "close",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_s": 7.644e-06,
+          "cumulative_s": 0.000214677
+        }
+      ]
+    }
+  },
+  "profiled_server_get_action_wall_s": [
+    0.520388419739902,
+    0.11950880102813244,
+    0.11718675680458546,
+    0.12122792610898614,
+    0.11969254212453961,
+    0.12014037976041436,
+    0.11907253414392471,
+    0.11534578306600451,
+    0.1304369899444282,
+    0.12111315177753568,
+    0.11683177202939987,
+    0.12006794288754463,
+    0.11963932681828737,
+    0.1259104898199439,
+    0.12085235211998224,
+    0.11637766798958182,
+    0.123027672059834,
+    0.12700508395209908,
+    0.12304843310266733,
+    0.11858735326677561
+  ]
+}
