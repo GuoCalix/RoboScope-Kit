@@ -81,6 +81,10 @@ environment into a directory you choose and copies the benchmark manifest there:
 benchmarks/libero/build-runtime.sh /sim/libero
 ```
 
+The [RoboInF test and test_random adapter](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/README.md)
+builds a pinned simulator environment and installs the public joint-action replay judge.
+Supply the separately licensed RoboTwin assets before building.
+
 Run the evaluation with the benchmark CLI:
 
 ```bash
