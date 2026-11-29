@@ -44,9 +44,17 @@ for the other ports, layouts and dependencies. The remote API does not
 attest its checkpoint: verify its identity independently. Use `--chunk N` to
 match the actual returned horizon if the checkpoint differs from the client default.
 
-Start stateful endpoints with `--concurrency 1 --replicas 1` and a fixed
+For a **shared GR00T endpoint**, follow the [pinned model setup](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/c4f993680d3e403bfd1d162b2a070904e8c996c9/docs/policies.md#serve-multiple-gr00t-episodes-with-one-model),
+set `"shared":true` in the client JSON, and start the server with
+`--shared`. The Kit can use `--concurrency 4 --replicas 1` with one copy of
+the model. Keep `--eval-mode strict` for single-sample inference. To allow
+cross-episode batches, pass `--max-batch-size 2` to **both** the server and
+`policy.py`, and use `--eval-mode fast`. Only overlapping requests can be
+coalesced; a configured batch limit is not a measured batch size.
+
+Start other stateful endpoints with `--concurrency 1 --replicas 1` and a fixed
 concurrency, not autotuning. Do not share a stateful server across Kit replicas.
 Use `--suite test` or `--suite test_random` with the benchmark manifest,
-policy configuration and the installed public judge. The
+policy configuration and live scoring. The
 [benchmark guide](../../benchmarks/roboinf/README.md) distinguishes the
 160 real rollouts from the public judge's replay of 861 historical predictions.

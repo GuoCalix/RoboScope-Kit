@@ -1,0 +1,162 @@
+[
+  {
+    "round": 1,
+    "domain": "test",
+    "elapsed_s": 518.8233752432279,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 1,
+    "domain": "test_random",
+    "elapsed_s": 521.4506253828295,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 2,
+    "domain": "test",
+    "elapsed_s": 525.8533922582865,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 2,
+    "domain": "test_random",
+    "elapsed_s": 519.6052967612632,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 3,
+    "domain": "test",
+    "elapsed_s": 513.7131990119815,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 3,
+    "domain": "test_random",
+    "elapsed_s": 509.2170025552623,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 4,
+    "domain": "test",
+    "elapsed_s": 504.3317168666981,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 4,
+    "domain": "test_random",
+    "elapsed_s": 508.7035198560916,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 5,
+    "domain": "test",
+    "elapsed_s": 430.9420866300352,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  },
+  {
+    "round": 5,
+    "domain": "test_random",
+    "elapsed_s": 438.4461263148114,
+    "ordered_tasks": [
+      "stack_blocks",
+      "open_laptop",
+      "shake_bottle",
+      "press_buttons",
+      "place_bottle",
+      "place_fan",
+      "place_via_divider",
+      "turn_switch"
+    ],
+    "completed_items": 8
+  }
+]

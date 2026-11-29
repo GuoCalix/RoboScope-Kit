@@ -90,7 +90,7 @@ these timers do not establish verified Nsight hardware coverage.
 | RoboCasa365 | Yes; first native group after environment resets | Nsight not verified; worker wall timers recorded separately |
 | CALVIN | Yes | Not yet |
 | RoboTwin | No; its launcher writes the same ranges through Kit's helper, loaded from `ROBOSCOPE_PROFILING_MODULE` | Not yet |
-| RoboInF | Yes, during rollout; the external replay judge runs after the policy episode | A100 process wall profiles; Nsight GPU capture not verified |
+| RoboInF | Yes, during rollout; the live checker records every physics step | A100 process wall profiles for the previous replay-based worker; Nsight GPU capture not verified |
 
 ## How it works
 
@@ -108,7 +108,10 @@ these timers do not establish verified Nsight hardware coverage.
 Each benchmark keeps its profiling findings in its own documentation, newest first, with the date, machine,
 configuration, and Kit version:
 
-- [RoboInF](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/THROUGHPUT.md):
+- [RoboInF live scoring and shared GR00T](../../../benchmarks/roboinf/performance/README.md):
+  on an A100, the scored Place Bottle worker median fell from 176.24 s to 91.74 s. Ten eight-task
+  groups using four workers and one model achieved 57.7 episodes/GPU-hour (2026-11-29, 0.8.0b102).
+- [RoboInF original worker](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/THROUGHPUT.md):
   one scored GR00T `test_random` Place Bottle episode at K=1/g=1 spent about half its time in replay;
   both simulator processes constructed the scene and warmed CuRobo. Wall-clock profile, not Nsight (2026-11-29).
 - [robomimic](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/robomimic/README.md#profiling):

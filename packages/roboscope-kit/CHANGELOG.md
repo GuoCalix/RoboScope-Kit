@@ -2,10 +2,14 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
-## 0.8.0b101 - 2026-11-29
+## 0.8.0b102 - 2026-11-29
 
-- Add an opt-in RoboInF rollout recorder for comparing in-simulator judgments with independent replay.
-  The replay judge remains mandatory and authoritative.
+- Score RoboInF joint-action episodes in the rollout simulator and validate the prediction-bound
+  receipt before queue completion. Evaluation no longer launches an independent replay.
+- Schedule the selected RoboInF cases by descending action budget. Add a shared GR00T example with
+  independent per-episode random streams and opt-in cross-episode model batching in fast mode.
+- Default the shipped RoboInF manifest to fast mode; other manifests still default to strict.
+  Retain standalone replay, with optional export of the reconstructed per-step checker evidence.
 
 ## 0.8.0b100 - 2026-11-29
 

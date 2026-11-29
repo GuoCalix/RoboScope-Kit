@@ -1,5 +1,8 @@
 # Timing a scored GR00T episode
 
+This is the **0.8.0b100 replay-based baseline**. For the live worker and measured
+changes, see [the follow-up comparison](performance/README.md).
+
 Follow-up to [#226](https://github.com/MINT-SJTU/RoboScope-Kit/issues/226).
 The question is where time goes **from dispatching a case to obtaining its
 verified TR/JR receipt**. Policy-only timing omits the second simulator and

@@ -20,7 +20,7 @@ from roboscope_kit import (
 )
 from roboscope_kit.client import PolicyClient
 from roboscope_kit.runtime.benchmarks.roboinf.rollout import run_case
-from roboscope_kit.runtime.benchmarks.roboinf.worker import check_shadow
+from roboscope_kit.runtime.benchmarks.roboinf.worker import check_receipt
 
 
 def measure(args):
@@ -69,10 +69,7 @@ def measure(args):
             if args.arm == "live":
                 live = json.loads(shadow.read_bytes())
                 decision = {k: live[k] for k in ("task_success", "instruction_success")}
-                bound = dict(
-                    decision, case_id=case, domain=domain, prediction_sha256=digest
-                )
-                check_shadow(live, bound, task, steps)
+                check_receipt(live, case, domain, digest, task, steps)
                 first_s = time.monotonic() - start
             replay_start = time.monotonic()
             replay = json.loads(
@@ -90,7 +87,8 @@ def measure(args):
             if args.arm == "replay":
                 first_s = time.monotonic() - start
             else:
-                check_shadow(live, replay, task, steps)
+                if any(replay[k] != v for k, v in decision.items()):
+                    raise ValueError("Rollout decision differs from independent replay")
             total_s = time.monotonic() - start
             replay_s = time.monotonic() - replay_start
         finally:

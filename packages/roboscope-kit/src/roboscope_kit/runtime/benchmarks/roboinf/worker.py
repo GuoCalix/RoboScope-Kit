@@ -1,9 +1,8 @@
-"""Run a released RoboInF case and bind the replay judgment to its prediction."""
+"""Bind a prediction to physics evidence collected during that same rollout."""
 
 import argparse
 import hashlib
 import json
-import subprocess
 import time
 from pathlib import Path
 
@@ -13,19 +12,23 @@ from roboscope_kit.runtime.benchmark import EvaluationRecord, WorkerLoop, WorkRe
 from .rollout import run_case
 
 
-def check_shadow(receipt, decision, task, steps):
+def check_receipt(receipt, cid, domain, digest, task, steps):
     flags = ("task_success", "instruction_success")
+    counters = ("action_count", "passive_steps", "physics_steps", "samples")
     if (
-        any(receipt[k] != decision[k] for k in ("case_id", "domain", "prediction_sha256", *flags))
+        (receipt["case_id"], receipt["domain"], receipt["prediction_sha256"]) != (cid, domain, digest)
         or any(type(receipt[k]) is not bool for k in flags)
+        or (receipt["instruction_success"] and not receipt["task_success"])
         or receipt["task"] != task
         or receipt["protocol"] != "roboinf.paper_table.origin_archive.v2"
+        or any(type(receipt[k]) is not int for k in counters)
+        or steps <= 0
         or receipt["action_count"] != steps
         or receipt["passive_steps"] != 250
         or receipt["physics_steps"] <= 250
         or receipt["samples"] != receipt["physics_steps"] + 1
     ):
-        raise ValueError(f"Shadow rollout differs from replay or endpoint: {decision['case_id']}")
+        raise ValueError(f"Invalid rollout scoring receipt for {cid}")
 
 
 def main():
@@ -39,27 +42,24 @@ def main():
         "queue-dir",
         "state-dir",
         "output",
-        "judge",
     ):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--worker-id", type=int, required=True)
     p.add_argument("--method", required=True)
-    p.add_argument("--shadow", action="store_true")
     p.add_argument("--domain", choices=("test", "test_random"), required=True)
     p.add_argument("--action-spec", choices=("joint14_absolute",), required=True)
     args = p.parse_args()
     predictions = args.output / "predictions"
     predictions.mkdir(parents=True, exist_ok=True)
-    shadows = args.output / "shadow"
-    if args.shadow:
-        shadows.mkdir(parents=True, exist_ok=True)
+    receipts = args.output / "receipts"
+    receipts.mkdir(parents=True, exist_ok=True)
     with PolicyClient(args.policy_socket) as client:
 
         def evaluate(item):
             started = time.monotonic()
             cid, task = item.item_id, item.group_id
             output = predictions / f"{cid}.jsonl"
-            shadow_path = shadows / f"{cid}.json"
+            receipt_path = receipts / f"{cid}.json"
             steps = run_case(
                 client,
                 [
@@ -79,27 +79,22 @@ def main():
                     args.method,
                     "--output",
                     str(output),
-                    *(["--shadow-receipt", str(shadow_path)] if args.shadow else []),
+                    "--shadow-receipt",
+                    str(receipt_path),
                 ],
                 task,
             )
             digest = hashlib.sha256(output.read_bytes()).hexdigest()
-            decision = json.loads(subprocess.check_output([str(args.judge), str(output)]))
-            if (
-                decision["case_id"] != cid
-                or decision["domain"] != args.domain
-                or decision["prediction_sha256"] != digest
-                or any(type(decision[k]) is not bool for k in ("task_success", "instruction_success"))
-            ):
-                raise ValueError(f"Invalid checker receipt for {cid}")
-            if args.shadow:
-                check_shadow(json.loads(shadow_path.read_bytes()), decision, task, steps)
+            decision = json.loads(receipt_path.read_bytes())
+            check_receipt(decision, cid, args.domain, digest, task, steps)
             tr = decision["task_success"]
             record = EvaluationRecord(cid, tr, steps, time.monotonic() - started, {"task": task, **decision})
             return WorkResult(cid, task, args.worker_id, (record,))
 
         WorkerLoop(
-            worker_id=args.worker_id, queue_dir=args.queue_dir, state_dir=args.state_dir, poll_interval_s=0.05
+            worker_id=args.worker_id, queue_dir=args.queue_dir, state_dir=args.state_dir,
+            poll_interval_s=0.05,
+            prefer_previous_group=False,
         ).run(evaluate)
 
 

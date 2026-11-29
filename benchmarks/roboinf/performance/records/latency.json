@@ -1,0 +1,64 @@
+{
+  "replay_worker_s": [
+    179.06250126240775,
+    175.83588264184073,
+    176.23689918080345
+  ],
+  "live": [
+    {
+      "worker_s": 95.77225632406771,
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "receipt": {
+        "case_id": "442513135eb12ff5e7cef319",
+        "domain": "test_random",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "b25bfce574b2ba67cebc92cb2bce1a4f626ca805d45f2ebaf98659e620221305",
+        "task": "place_bottle",
+        "action_count": 400,
+        "physics_steps": 31482,
+        "samples": 31483,
+        "passive_steps": 250,
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+      }
+    },
+    {
+      "worker_s": 91.15471536014229,
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "receipt": {
+        "case_id": "442513135eb12ff5e7cef319",
+        "domain": "test_random",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "b25bfce574b2ba67cebc92cb2bce1a4f626ca805d45f2ebaf98659e620221305",
+        "task": "place_bottle",
+        "action_count": 400,
+        "physics_steps": 31482,
+        "samples": 31483,
+        "passive_steps": 250,
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+      }
+    },
+    {
+      "worker_s": 91.73671531490982,
+      "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+      "receipt": {
+        "case_id": "442513135eb12ff5e7cef319",
+        "domain": "test_random",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "b25bfce574b2ba67cebc92cb2bce1a4f626ca805d45f2ebaf98659e620221305",
+        "task": "place_bottle",
+        "action_count": 400,
+        "physics_steps": 31482,
+        "samples": 31483,
+        "passive_steps": 250,
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31"
+      }
+    }
+  ],
+  "metric": "queue record elapsed_s"
+}

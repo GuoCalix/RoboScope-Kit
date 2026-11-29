@@ -1,5 +1,8 @@
 # Does the rollout contain enough evidence to score it?
 
+This report describes the paired experiment at `57da197`, **before** rollout
+scoring became the default. For current commands see [Run and score](README.md#run-and-score).
+
 `ROBOSCOPE_ROBOINF_SHADOW=1` collects the same public physics evidence during
 the ordinary Kit joint-action rollout. It uses the pinned upstream recorder
 for the selected task, samples from reset through the passive tail, calls

@@ -82,7 +82,8 @@ benchmarks/libero/build-runtime.sh /sim/libero
 ```
 
 The [RoboInF test and test_random adapter](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/README.md)
-builds a pinned simulator environment and installs the public joint-action replay judge.
+builds a pinned simulator environment and scores joint actions in the rollout itself.
+Each completed prediction has a TR/JR receipt; no second simulator or judge command is required.
 Supply the separately licensed RoboTwin assets before building.
 
 Run the evaluation with the benchmark CLI:
@@ -250,7 +251,7 @@ PolicyCapabilities(
 a Policy declaring `coalesce_action_requests=True` allows the server to group queued `act`
 requests from distinct episodes up to that cap and return one action chunk per caller.
 Its `act_batch` implementation must support any combination of episodes and tasks in the
-session, including a batch with one observation. The default `--eval-mode strict` serves
+session, including a batch with one observation. `--eval-mode strict` serves
 individual `act` requests separately.
 
 The runtime checks each declared representation against the benchmark specification and requires every
@@ -400,9 +401,9 @@ Integration, autotune, and throughput measurements are in the
 
 `--eval-mode` chooses between two consistency modes:
 
-- `strict` (default): protocol-faithful evaluation. Optimizations that can introduce small numeric or
+- `strict` (default unless the manifest specifies otherwise): protocol-faithful evaluation. Optimizations that can introduce small numeric or
   per-episode differences remain off even if a Policy supports them.
-- `fast` (opt-in): allows throughput optimizations declared by the Policy or benchmark (for example,
+- `fast` (default in the RoboInF manifest): allows throughput optimizations declared by the Policy or benchmark (for example,
   cross-episode dynamic batching) that may introduce small numeric or per-episode differences from
   strict runs. If the Policy declares no fast-mode optimizations, the run logs a notice and executes
   with standard strict behavior.

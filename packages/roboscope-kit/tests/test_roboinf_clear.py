@@ -8,6 +8,26 @@ from roboscope_kit import PolicyCapabilities, get_benchmark_spec, negotiate_poli
 from roboscope_kit.runtime.benchmarks.roboinf.factory import Adapter, Factory
 
 
+@pytest.mark.parametrize(("benchmark", "override", "expected"), [
+    ("roboinf", [], "fast"),
+    ("roboinf", ["--eval-mode", "strict"], "strict"),
+    ("libero", [], "strict"),
+    ("libero", ["--eval-mode", "fast"], "fast"),
+])
+def test_manifest_eval_mode_and_cli_override(benchmark, override, expected, tmp_path, monkeypatch):
+    from roboscope_kit.runtime.benchmark import cli
+
+    def check_mode(args, *_):
+        assert args.eval_mode == expected
+        raise ValueError("preflight reached")
+
+    monkeypatch.setattr(cli, "_preflight_evaluation", check_mode)
+    manifest = Path(__file__).resolve().parents[3] / f"benchmarks/{benchmark}/benchmark-manifest.json"
+    assert cli.main(["--benchmark", benchmark, "--benchmark-manifest", str(manifest),
+                     "--output-dir", str(tmp_path), *override]) == 1
+    assert "preflight reached" in (tmp_path / "errors.jsonl").read_text()
+
+
 @pytest.mark.parametrize("domain", ["test", "test_random"])
 def test_only_scorable_actions_can_be_negotiated(domain):
     manifest = Path(__file__).resolve().parents[3] / "benchmarks/roboinf/benchmark-manifest.json"
@@ -107,7 +127,6 @@ def test_invalid_records(bad):
     [
         ("case_id", "other"),
         ("domain", "test"),
-        ("task_success", True),
         ("task_success", 0),
         ("instruction_success", True),
         ("action_count", 399),
@@ -119,8 +138,8 @@ def test_invalid_records(bad):
         ("task", "place_fan"),
     ],
 )
-def test_shadow_cannot_replace_or_contradict_independent_replay(field, value):
-    from roboscope_kit.runtime.benchmarks.roboinf.worker import check_shadow
+def test_live_receipt_binds_physics_to_one_prediction(field, value):
+    from roboscope_kit.runtime.benchmarks.roboinf.worker import check_receipt
 
     decision = dict(
         case_id="a",
@@ -138,6 +157,21 @@ def test_shadow_cannot_replace_or_contradict_independent_replay(field, value):
         samples=1001,
         physics_steps=1000,
     )
-    check_shadow(shadow, decision, "place_bottle", 400)
-    with pytest.raises(ValueError, match="Shadow rollout"):
-        check_shadow({**shadow, field: value}, decision, "place_bottle", 400)
+    args = ("a", "test_random", "test-hash", "place_bottle", 400)
+    check_receipt(shadow, *args)
+    with pytest.raises(ValueError, match="Invalid rollout"):
+        check_receipt({**shadow, field: value}, *args)
+
+
+def test_schedule_selected_cases_by_descending_budget_with_stable_ties():
+    from types import SimpleNamespace
+
+    manifest = SimpleNamespace(benchmark_protocols={"roboinf": {
+        "task_budgets": {"place_bottle": 400, "stack_blocks": 1200, "open_laptop": 700},
+    }})
+    rows = [{"case_id": str(i), "task": t} for i, t in enumerate(
+        ("place_bottle", "open_laptop", "stack_blocks", "open_laptop")
+    )]
+    items = Adapter(manifest, rows, "test").work_items()
+    assert [item.ordinal for item in items] == list(range(4))
+    assert [item.item_id for item in items] == ["2", "1", "3", "0"]

@@ -30,7 +30,7 @@ SETUPTOOLS_SCM_PRETEND_VERSION_FOR_NVIDIA_CUROBO=0.7.8 \
   "$py" -m pip install -c "$constraints" --no-build-isolation "$root/curobo"
 "$py" -m pip check
 mkdir -p "$root/data/evaluation"
-fetch_commit https://github.com/SJTU-DeepVisionLab/RoboInF.git ca694f81088a5b7871a1b7d6cc9ca075d3af87cd "$root/RoboInF"
+fetch_commit https://github.com/SJTU-DeepVisionLab/RoboInF.git e86fa295de1b36e53cd7092d9a415a040494b685 "$root/RoboInF"
 cp -R "$root/RoboInF/third_party/robotwin" "$root/RoboTwin"
 ln -s "$assets" "$root/RoboTwin/assets"
 (cd "$root/RoboTwin" && sha256sum -c "$root/RoboInF/roboinf_benchmark/robotwin.sha256")

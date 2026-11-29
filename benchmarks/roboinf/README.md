@@ -76,7 +76,6 @@ Start a [joint-action policy](../../examples/roboinf/README.md) and set:
 
 ```sh
 export ROBOSCOPE_ROBOINF_METHOD=gr00t
-export ROBOSCOPE_ROBOINF_JUDGE="$RT/replay-judge.sh"
 python -m roboscope_kit.runtime.benchmark --benchmark roboinf --suite test_random \
   --benchmark-manifest "$RT/benchmark-manifest.json" --checkpoint-source "$CKPT" \
   --policy-config "$POLICY_CONFIG" --output-dir "$OUT" \
@@ -105,11 +104,32 @@ initialization, camera observations, action execution and the public replay
 for one frozen Place Bottle case. It is a latency baseline, not a full-suite
 throughput result.
 
-To check the live simulator's judgments as well, set `ROBOSCOPE_ROBOINF_SHADOW=1`
-on a runtime built from this branch. Use a new output directory and `--run-cache off`.
-This diagnostic writes `shadow/<case_id>.json`, then runs the configured
-independent replay judge as usual. A missing or disagreeing receipt fails
-the case. Nothing from the recorder is sent to the policy. Leave the variable
-unset (or `0`) for ordinary evaluation.
+The worker now scores each rollout in its own simulator. The checker samples
+from reset through the passive tail and writes `receipts/<case_id>.json`.
+The worker checks the case, domain, task, action count and prediction hash
+before accepting a score. An absent or invalid receipt fails the episode.
+No replay executable or judge environment variable is needed, and no checker
+state goes to the policy. Independent replay remains available as a standalone
+tool for auditing saved predictions. The [paired comparisons](SHADOW.md) support
+using the live checker without rerunning physics for every score. Use a new runtime
+from this branch; old runtime manifests need not have the new mode default.
 
-See [the paired shadow results and time-to-judgment comparison](SHADOW.md).
+The shipped RoboInF manifest defaults to `--eval-mode fast`. This permits,
+but does not force, policy batching; the example still defaults to batch width
+one. Use `--eval-mode strict` for comparison to the published singleton
+predictions. Both modes use the same live checker. To independently replay a
+prediction and retain **the replay's** per-step checker inputs:
+
+```sh
+"$RT/replay-judge.sh" "$OUT/predictions/$CASE.jsonl" --evidence "$AUDIT/evidence.json" > "$AUDIT/receipt.json"
+PYTHONPATH="$RT/RoboInF" "$RT/sim-env/bin/python" -m roboinf_benchmark.checker "$AUDIT/evidence.json" --judgment
+```
+
+Use a new audit directory. Omit `--evidence` for a receipt only. Replay does not
+query the policy or overwrite the original rollout receipt.
+
+The scheduler selects the same release cases as before, then dispatches them
+by descending task action budget, preserving release order within ties. This
+does not change quick-test membership, a task's action limit, or macro scoring.
+
+See the [four optimizations, measured gains and reproduction commands](performance/README.md).
