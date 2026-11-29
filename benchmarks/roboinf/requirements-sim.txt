@@ -17,5 +17,5 @@ warp-lang==1.2.1
 numpy-quaternion==2024.0.13
 yourdfpy==0.0.60
 setuptools-scm==10.3.4
-ninja==1.13.0
+ninja==1.13.2
 wheel==0.48.0

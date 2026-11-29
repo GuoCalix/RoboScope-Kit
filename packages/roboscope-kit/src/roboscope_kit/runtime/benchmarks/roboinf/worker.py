@@ -1,4 +1,4 @@
-"""Dispatch official clear cases and obtain judgments from the evaluator owner."""
+"""Run a released RoboInF case and bind the replay judgment to its prediction."""
 
 import argparse
 import hashlib
@@ -30,7 +30,7 @@ def main():
     p.add_argument("--worker-id", type=int, required=True)
     p.add_argument("--method", required=True)
     p.add_argument("--domain", choices=("test", "test_random"), required=True)
-    p.add_argument("--action-spec", required=True)
+    p.add_argument("--action-spec", choices=("joint14_absolute",), required=True)
     args = p.parse_args()
     predictions = args.output / "predictions"
     predictions.mkdir(parents=True, exist_ok=True)

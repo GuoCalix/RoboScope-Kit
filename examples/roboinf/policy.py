@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from roboinf_benchmark.contracts import CAMERAS, EpisodeContext, Observation
-from roboinf_benchmark.policies import POLICY_NAMES, load_policy
+from roboinf_benchmark.contracts import CAMERAS, JOINT, EpisodeContext, Observation
+from roboinf_benchmark.policies import load_policy
 
 from roboscope_kit import ActionChunk, Policy, PolicyCapabilities, run
 
@@ -21,8 +21,7 @@ class RoboInFPolicy(Policy):
             from benchmarking.methods import create_policy, load_method
 
             method = load_method(self.method)
-            key = "model_bundle" if self.model == "lingbot-va" else "checkpoint"
-            if method["kind"] != "python" or not Path(method["config"][key]).samefile(
+            if method["kind"] != "python" or not Path(method["config"]["checkpoint"]).samefile(
                 context.checkpoint_path
             ):
                 raise ValueError("The supplied checkpoint must match the original local method")
@@ -30,17 +29,18 @@ class RoboInFPolicy(Policy):
                 raise ValueError("Expected a task-instruction method")
             self.native = create_policy(method)
         else:
+            if self.model == "openwam" and self.config.get("action_mode") != "qpos":
+                raise ValueError("OpenWAM requires a joint checkpoint and explicit action_mode=qpos")
             self.native = load_policy(self.model, self.config)
-        self.spec = self.native.describe().action_spec
-        features = [*("images." + key for key in CAMERAS), "state.joints", "language.instruction"]
-        if self.spec == "eef16_absolute_wxyz":
-            features.append("state.eef")
+        if self.native.describe().action_spec != JOINT.name:
+            self.native.close()
+            raise ValueError(f"The RoboInF replay judge requires {JOINT.name} actions")
         return PolicyCapabilities(
             ("roboinf",),
-            tuple(features),
+            (*("images." + key for key in CAMERAS), "state.joints", "language.instruction"),
             {"roboinf": ("test", "test_random")},
             supported_action_chunk_sizes=(self.chunk,),
-            action_representations={"roboinf": "roboinf." + self.spec},
+            action_representations={"roboinf": "roboinf." + JOINT.name},
         )
 
     def reset(self, context):
@@ -63,11 +63,11 @@ class RoboInFPolicy(Policy):
         observation = Observation(
             {k: f["images." + k] for k in CAMERAS},
             f["state.joints"],
-            f.get("state.eef"),
+            None,
             obs.step,
             obs.timestamp_s,
         )
-        return ActionChunk(session.predict(observation).checked(self.spec))
+        return ActionChunk(session.predict(observation).checked(JOINT.name))
 
     def end_episode(self, episode_id):
         session, _ = self.sessions.pop(episode_id)
@@ -82,7 +82,7 @@ class RoboInFPolicy(Policy):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=POLICY_NAMES)
+    parser.add_argument("model", choices=("pi_05", "gr00t", "openwam"))
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--method", type=Path, help="Original trusted local benchmarking method manifest")
     group.add_argument("--client-config", type=Path, help="Upstream model server client configuration JSON")
@@ -92,7 +92,6 @@ if __name__ == "__main__":
         "pi_05": 50,
         "openwam": 32 if args.method else 1,
         "gr00t": 40,
-        "lingbot-va": 4 if args.method else 1,
     }
     config = json.loads(args.client_config.read_text()) if args.client_config else {}
     run(

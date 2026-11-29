@@ -11,7 +11,7 @@
     "task_budgets": {"open_laptop": 700, "place_bottle": 400, "place_fan": 400,
                      "place_via_divider": 400, "press_buttons": 600, "shake_bottle": 700,
                      "stack_blocks": 1200, "turn_switch": 400},
-    "action_specs": ["joint14_absolute", "eef16_absolute_wxyz"], "policy_seed": 0,
+    "action_specs": ["joint14_absolute"], "policy_seed": 0,
     "max_actions_per_chunk": 20, "endpoint": "min(task budget, native step limit) + 250 passive physics steps",
     "aggregation": "equal-weight task means, separately for TR and JR"
   }}

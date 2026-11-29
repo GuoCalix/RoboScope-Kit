@@ -11,7 +11,7 @@ from pathlib import Path
 
 import msgpack
 import numpy as np
-from roboinf_benchmark.contracts import ACTION_SPECS, ActionChunk, PolicyDescription
+from roboinf_benchmark.contracts import JOINT, ActionChunk, PolicyDescription
 from roboinf_benchmark.robotwin import environment_factory
 from roboinf_benchmark.runner import run_case
 from roboinf_benchmark.suite import load_suite
@@ -25,7 +25,7 @@ def main():
         parser.add_argument("--" + name)
     parser.add_argument("--fd", type=int)
     parser.add_argument("--domain", choices=("test", "test_random"), required=True)
-    parser.add_argument("--action-spec", choices=ACTION_SPECS, default="joint14_absolute")
+    parser.add_argument("--action-spec", choices=(JOINT.name,), default=JOINT.name)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     scenes, cases = load_suite(args.data, args.domain, verify_release=True)
@@ -62,7 +62,7 @@ def main():
                             obs.time_sec,
                             images,
                             obs.joint_state.tolist(),
-                            None if obs.eef_state is None else obs.eef_state.tolist(),
+                            None,  # Reserved field in the v1 simulator message.
                         ]
                     )
                 )

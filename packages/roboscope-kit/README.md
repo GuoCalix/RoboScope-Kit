@@ -82,7 +82,8 @@ benchmarks/libero/build-runtime.sh /sim/libero
 ```
 
 The [RoboInF test and test_random adapter](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/README.md)
-assembles a runtime around a separately provisioned simulator and assets. Scoring requires an authorized evaluator.
+builds a pinned simulator environment and installs the public joint-action replay judge.
+Supply the separately licensed RoboTwin assets before building.
 
 Run the evaluation with the benchmark CLI:
 

@@ -1,7 +1,27 @@
+import json
+from pathlib import Path
+
 import pytest
 from benchmarks.roboinf.compare_clear import compare
 
+from roboscope_kit import PolicyCapabilities, get_benchmark_spec, negotiate_policy_action_contract
 from roboscope_kit.runtime.benchmarks.roboinf.factory import Adapter, Factory
+
+
+@pytest.mark.parametrize("domain", ["test", "test_random"])
+def test_only_scorable_actions_can_be_negotiated(domain):
+    manifest = Path(__file__).resolve().parents[3] / "benchmarks/roboinf/benchmark-manifest.json"
+    protocol = json.loads(manifest.read_text())["benchmark_protocols"]["roboinf"]
+    assert protocol["action_specs"] == ["joint14_absolute"]
+    spec = get_benchmark_spec("roboinf", domain)
+    assert spec.action.dimension == 14
+    assert spec.supported_action_representations == ("roboinf.joint14_absolute",)
+    assert "state.eef" not in {f.name for f in spec.features}
+    policy = PolicyCapabilities(
+        ("roboinf",), (), action_representations={"roboinf": "roboinf.eef16_absolute_wxyz"}
+    )
+    with pytest.raises(ValueError, match="unsupported by roboinf"):
+        negotiate_policy_action_contract(spec, policy)
 
 
 def test_random_receipts_cannot_be_replaced_by_paired_clear_results():

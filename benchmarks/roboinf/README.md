@@ -1,99 +1,97 @@
-# RoboInF test and test_random
+# RoboInF: `test` and `test_random`
 
-This integration exposes the `test` and `test_random` domains of
-[RoboInF](https://github.com/SJTU-DeepVisionLab/RoboInF), with `joint14_absolute`
-and `eef16_absolute_wxyz` actions. Both domains use the same 861 case IDs and
-115 scenes; only `test_random` applies the released per-scene textures and
-lighting. This is not a custom appearance variant. It does not cover val or training.
-RoboInF contributions are CC BY 4.0 and third-party assets retain their
-licenses; obtain RoboTwin assets separately. Only the public evaluation
-tables are downloaded, not demonstrations or judgments.
+The Kit runs all eight simulated [RoboInF](https://github.com/SJTU-DeepVisionLab/RoboInF)
+tasks with **absolute joint14 actions**. `test` (clear) and `test_random` use
+the same 861 cases and 115 scenes. Only the randomized domain applies the
+released per-scene textures and lighting. Val, training and EEF are out of scope.
 
-Set `ROBOINF_ASSETS` to the directory containing the separately provisioned
-RoboTwin assets (including expanded planner configurations). Use Python 3.10
-(`PYTHON310` may select its executable), Linux x86_64 with a CUDA compiler
-compatible with PyTorch, a C++ toolchain and Vulkan drivers.
-Run `benchmarks/roboinf/build-runtime.sh /path/to/new/runtime`.
-The builder creates a virtualenv in an empty directory, installs simulator
-dependencies, builds the pinned CuRobo source and checks the bundled RoboTwin
-runtime files. `ROBOINF_EVALUATION_DIR` may point at already downloaded public
-evaluation tables; the release hashes are still checked. End-to-end validation
-of the clean builder is pending.
-Verify the result with `--benchmark roboinf --self-test --benchmark-manifest
-/path/to/new/runtime/benchmark-manifest.json --output-dir /path/to/new/check`.
+## What was verified
 
-For policy evaluation use `--benchmark roboinf --suite test` or `--suite test_random`, a Kit policy
-config, and the checkpoint used by that policy. Set `ROBOSCOPE_ROBOINF_METHOD`
-to its identifier and `ROBOSCOPE_ROBOINF_JUDGE` to a judge executable.
-The latter receives one argument (a native prediction JSONL path), and writes
-one JSON object on stdout containing `case_id`, `domain`, `task_success`,
-`instruction_success`, and `prediction_sha256` binding its decision to the
-exact executed actions. Send diagnostics to stderr. For all eight joint-action
-tasks, the builder installs the public judge at
-`/path/to/new/runtime/replay-judge.sh`. See the upstream
-[physics checker](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/ca694f8/docs/physics-checker.md)
-and [replay receipts and both-domain scene checks](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/ca694f8/reports/joint-replay-smoke).
-The public judge does not yet score EEF actions.
+**160 real GR00T rollouts.** Kit [`bbd0d3f`](https://github.com/MINT-SJTU/RoboScope-Kit/commit/bbd0d3f8cfe407dab40a28ef562e3ed72f0077f0)
+and the [released native runner at `af9d8d5`](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/af9d8d5)
+each ran four [frozen cases per task](review-sample-v1.json) in both domains,
+then repeated the first round with fresh simulators and model servers.
+All **80/80 Kit/native pairs** and **32/32 within-path repeats** agreed on
+every executed action, task success (TR) and joint task/instruction success (JR).
 
-Each task uses the pinned native horizon and 250 passive steps, even on early
-success. Reset supplies the instruction at the first observation. The worker
-transmits three native RGB views and the dual-arm joint/gripper state; the
-opaque transport episode identifier has no reference information. The native
-loop executes at most 20 actions per chunk. Official results report TR and JR
-separately, macro-averaged over tasks. Generic Kit success is TR.
-
-[Policy examples](../../examples/roboinf/README.md) cover pi_05, OpenWAM,
-GR00T and LingBot-VA. EEF models receive the measured 16D state including
-both grippers. Use separate output directories and a judge supporting the
-requested domain; clear and randomized cases share IDs, not decisions.
-
-For author-side validation, run `compare_clear.py --cases test-cases.jsonl
---baseline reference.jsonl --candidate candidate.jsonl`. Use judgments of
-the reference and candidate policy rollouts, never demonstration labels.
-Both exports must contain every expected case once and agree on both TR and JR
-for each case. Use `--domain test_random` to compare randomized predictions'
-judgments. This compares outcomes; it does not verify model identity
-or replace simulation, executed-action validation or grader receipts.
-
-### Clear test correctness baseline
-
-The [maintainer-approved review workload](https://github.com/MINT-SJTU/RoboScope-Kit/pull/217#issuecomment-7238217073)
-uses [four hash-selected cases per task](review-sample-v1.json) in both domains.
-Round five repeats round one from scratch on the Kit and released native
-(`af9d8d5`) paths. The 160 rollouts are a separate workload from the historical
-861-case comparison below. Approval of the sample size is not a test result.
-
-`run_review.py {kit,native} --round N [--task DATASET_TASK] -- ...` selects
-the frozen case IDs **after** the corresponding CLI validates the release table.
-Use the appropriate interpreter for each CLI, passing the usual evaluation
-arguments after `--` (omit the `run` verb for native). No evaluator predicates,
-policy calls, action limits, or simulator steps are replaced. Use fresh output
-paths for each invocation, including round five.
-
-The [GR00T N1.7 C2C 30K SFT checkpoint](https://huggingface.co/JGuo666/GR00T-N1.7-RoboInF-C2C-30K/tree/8ef7a7426ebdf97c4b1e732a67a9e26e0677fbcd) (training batch size 64) was
-evaluated with `--eval-mode strict --replicas 8 --concurrency 24` at Kit
-commit `1dfce0b`. The comparison uses the historical native run, not a
-new estimate of native repeatability. Counts in the last two columns
-were identical on the native and Kit paths.
-
-| Task | Cases | TR successes | JR successes |
+| Domain | Distinct cases per runner | TR (Kit = native) | JR (Kit = native) |
 | --- | ---: | ---: | ---: |
-| open_laptop | 117 | 10 | 9 |
-| place_bottle | 104 | 28 | 28 |
-| place_fan | 104 | 0 | 0 |
-| place_via_divider | 114 | 44 | 16 |
-| press_buttons | 108 | 15 | 0 |
-| shake_bottle | 104 | 31 | 0 |
-| stack_blocks | 108 | 2 | 1 |
-| turn_switch | 102 | 45 | 0 |
-| Total | 861 | 175 | 54 |
+| `test` | 32 | 8/32 | 3/32 |
+| `test_random` | 32 | 7/32 | 6/32 |
 
-All 861 paired outcomes matched for both metrics. The official eight-task
-macro averages were TR 20.4666% and JR 6.1970% on both paths. This comparison
-does not establish throughput, other profiles, or full benchmark acceptance.
+These are sample results, not new full-suite scores. The [records and predictions](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/fd4b824dd19ab5a8c1cf3f5a00a76578e0ce445e/reports/groot-kit-native-review)
+and [reproduction instructions](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/d1ba22c3ead3bd0818ae3add3f857f08178f8e9c/reports/groot-kit-native-review/reproduce.md)
+identify the GR00T N1.7 C2C 30K SFT weights, model environment and commands.
 
-The [paired per-case records](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/758a373/reports/groot-clear-861)
-contain the historical internal native judgments and the Kit judgments with
-SHA-256 hashes of the executed prediction files. These are not results for the
-five review rounds. The EEF path and pi_05, OpenWAM and LingBot-VA profiles are
-partial integrations without paired real-policy validation.
+**861 historical clear predictions.** The [public physics judge](https://github.com/SJTU-DeepVisionLab/RoboInF/blob/ca694f8/docs/physics-checker.md)
+replayed the actions recorded at Kit `1dfce0b`. All 861 prediction hashes
+and both judgments matched the historical records: **0 TR and 0 JR disagreements**
+(175 TR, 54 JR). Place Bottle included 28 successes. All 104 Orient Fan cases
+failed, so this replay provides no positive-case evidence for Orient Fan.
+This checks the judge on recorded actions, not the model on 861 fresh rollouts.
+[Predictions, receipts and offline verifier](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/775d60ae22e604474dcd6f3091c5f5e94d8ce78e/reports/groot-clear-861/public-replay).
+
+A [maintainer independently built `bbd0d3f` in an empty directory](https://github.com/MINT-SJTU/RoboScope-Kit/pull/217#pullrequestreview-6102535125)
+on an RTX 4090D, self-tested both domains, checked 80 sample judgments, and
+physically replayed 56 historical cases. All 16 fresh first-round predictions
+were byte-identical **between their Kit and native paths**. Judgments agreed
+with the table; actions were not byte-identical across the two machines.
+
+## Build and self-test
+
+Use Linux x86_64, Python 3.10 (`PYTHON310` can select it), a C++ toolchain, a
+CUDA compiler compatible with PyTorch 2.4.1, and an NVIDIA Vulkan driver.
+Obtain the separately licensed RoboTwin assets, including the expanded planner
+configurations. The builder makes an isolated environment from the
+[direct requirements](requirements-sim.txt) and [version constraints](constraints-sim.txt),
+fetches the pinned CuRobo and RoboInF commits, verifies the bundled RoboTwin
+files, and installs the public joint-action judge. It needs only the public
+case and scene tables, not demonstrations, predictions or judgments.
+
+```sh
+export ROBOINF_ASSETS=/path/to/expanded/RoboTwin/assets
+RT=/absolute/path/to/new/runtime
+benchmarks/roboinf/build-runtime.sh "$RT"
+python -m roboscope_kit.runtime.benchmark --benchmark roboinf --self-test \
+  --benchmark-manifest "$RT/benchmark-manifest.json" --output-dir /path/to/new/check
+```
+
+Set `ROBOINF_EVALUATION_DIR` before building to reuse downloaded evaluation
+tables; the same release hashes are verified. On headless NVIDIA hosts where
+SAPIEN cannot find a rendering device, expose the driver graphics libraries
+and set `VK_ICD_FILENAMES` **before** self-test or evaluation. Point it at a
+Vulkan driver manifest, not the GLVND `egl_vendor.d/10_nvidia.json`. For
+example, for the pinned SAPIEN wheel with the NVIDIA EGL driver available:
+
+```sh
+export VK_ICD_FILENAMES=$("$RT/sim-env/bin/python" -c \
+  'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("sapien").origin).parent / "vulkan_library/nvidia_icd.json")')
+```
+
+## Run and score
+
+Start a [joint-action policy](../../examples/roboinf/README.md) and set:
+
+```sh
+export ROBOSCOPE_ROBOINF_METHOD=gr00t
+export ROBOSCOPE_ROBOINF_JUDGE="$RT/replay-judge.sh"
+python -m roboscope_kit.runtime.benchmark --benchmark roboinf --suite test_random \
+  --benchmark-manifest "$RT/benchmark-manifest.json" --checkpoint-source "$CKPT" \
+  --policy-config "$POLICY_CONFIG" --output-dir "$OUT" \
+  --quick-test
+```
+
+Replace `--quick-test` with `--concurrency 1 --replicas 1` for the full suite
+with one stateful endpoint; use a new output directory for each
+domain. The policy receives three RGB views, measured joint/gripper state and
+the instruction. Each episode uses seed 0, at most 20 executed actions per
+chunk and the native action limit followed by exactly 250 passive physics
+steps. The public judge binds its receipt to the case, domain and SHA-256
+of the executed prediction. Full-suite TR and JR are macro-averaged over
+tasks; generic Kit success is TR.
+
+To reproduce the sampled comparison, `run_review.py {kit,native} --round N
+[--task TASK] -- ...` selects cases after each CLI verifies the release table.
+For full judgment exports, `compare_clear.py --cases test-cases.jsonl
+--baseline native.jsonl --candidate kit.jsonl [--domain test_random]` requires
+each expected case exactly once and zero paired TR/JR disagreements.

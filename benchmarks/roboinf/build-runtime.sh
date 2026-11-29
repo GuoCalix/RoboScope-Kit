@@ -13,13 +13,24 @@ python=${PYTHON310:-python3.10}
 "$python" -c 'import sys; assert sys.version_info[:2] == (3, 10)'
 "$python" -m venv "$root/sim-env"
 py="$root/sim-env/bin/python"
-"$py" -m pip install -r "$src/requirements-sim.txt"
-git clone --no-checkout https://github.com/NVlabs/curobo.git "$root/curobo"
-git -C "$root/curobo" checkout --detach d64c4b005459db10c5dd867d8b30a87d5bda9bdb
-"$py" -m pip install --no-build-isolation "$root/curobo"
+constraints="$src/constraints-sim.txt"
+"$py" -m pip install -c "$constraints" pip setuptools
+"$py" -m pip install -c "$constraints" --build-constraint "$constraints" -r "$src/requirements-sim.txt"
+
+fetch_commit() {
+  local url=$1 commit=$2 dir=$3
+  git init --quiet "$dir"
+  git -C "$dir" fetch --depth 1 "$url" "$commit"
+  git -C "$dir" checkout --quiet --detach FETCH_HEAD
+  test "$(git -C "$dir" rev-parse HEAD)" = "$commit"
+}
+fetch_commit https://github.com/NVlabs/curobo.git d64c4b005459db10c5dd867d8b30a87d5bda9bdb "$root/curobo"
+# A depth-one SHA fetch does not include the release tag used by setuptools-scm.
+SETUPTOOLS_SCM_PRETEND_VERSION_FOR_NVIDIA_CUROBO=0.7.8 \
+  "$py" -m pip install -c "$constraints" --no-build-isolation "$root/curobo"
+"$py" -m pip check
 mkdir -p "$root/data/evaluation"
-git clone --no-checkout https://github.com/SJTU-DeepVisionLab/RoboInF.git "$root/RoboInF"
-git -C "$root/RoboInF" checkout --detach ca694f81088a5b7871a1b7d6cc9ca075d3af87cd
+fetch_commit https://github.com/SJTU-DeepVisionLab/RoboInF.git ca694f81088a5b7871a1b7d6cc9ca075d3af87cd "$root/RoboInF"
 cp -R "$root/RoboInF/third_party/robotwin" "$root/RoboTwin"
 ln -s "$assets" "$root/RoboTwin/assets"
 (cd "$root/RoboTwin" && sha256sum -c "$root/RoboInF/roboinf_benchmark/robotwin.sha256")
