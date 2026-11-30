@@ -1,0 +1,212 @@
+{
+  "stack_blocks": [
+    {
+      "domain": "test",
+      "arm": "stack",
+      "evaluation_s": 435.4244939307682,
+      "policy_load_s": 7.716492208652198,
+      "replica_vram_bytes": 0,
+      "cases": [
+        {
+          "round": 1,
+          "case_id": "0a528a5686be466948989a74",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+          "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 4,
+          "case_id": "b9de929723b4e4b182c48cb1",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "a450ff41fe74b7bdbe6c33f08d3678e8cec6927a28400db50969b0d5e09ff3cd",
+          "actions_sha256": "257938a385994f62e095bad5db880def5dc89ac178c980405a19fe7dd6b93769",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 2,
+          "case_id": "d04d88bea35e5cdb77439944",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "642f3b9ae1869fa2df1d3ce3eb08be3ee25f592a1d4bfe9eb41c39951bd64588",
+          "actions_sha256": "dbc7edfcf2392bf6ff777d331922bd04134ddb33d429e3b0f6ebd068c04f6a11",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 3,
+          "case_id": "e1496842a4ede3dbc8881d0a",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "2a21d5b82e49a70e5b222acb76dd7382be6d39543029b679346d52bf4b8f3f39",
+          "actions_sha256": "2519b4df28678e5664e9863e423cd19fe71eb737efb4aa91f64509107ff33888",
+          "task_success": false,
+          "instruction_success": false
+        }
+      ],
+      "completion_order": [
+        {
+          "worker_id": 0,
+          "worker_pid": 151542,
+          "simulator_pid": 151547,
+          "case_id": "0a528a5686be466948989a74",
+          "task": "stack_blocks",
+          "rss_kib": 3060324,
+          "sample_unix_ns": 1796034360997702410,
+          "completion_mtime_ns": 1796034360993044986
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 151542,
+          "simulator_pid": 151547,
+          "case_id": "b9de929723b4e4b182c48cb1",
+          "task": "stack_blocks",
+          "rss_kib": 3113828,
+          "sample_unix_ns": 1796034462763681788,
+          "completion_mtime_ns": 1796034462761663621
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 151542,
+          "simulator_pid": 151547,
+          "case_id": "d04d88bea35e5cdb77439944",
+          "task": "stack_blocks",
+          "rss_kib": 3156572,
+          "sample_unix_ns": 1796034566965576225,
+          "completion_mtime_ns": 1796034566964297054
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 151542,
+          "simulator_pid": 151547,
+          "case_id": "e1496842a4ede3dbc8881d0a",
+          "task": "stack_blocks",
+          "rss_kib": 3150568,
+          "sample_unix_ns": 1796034667357558218,
+          "completion_mtime_ns": 1796034667355907315
+        }
+      ]
+    },
+    {
+      "domain": "test_random",
+      "arm": "stack",
+      "evaluation_s": 469.22044158307835,
+      "policy_load_s": 7.693992356769741,
+      "replica_vram_bytes": 0,
+      "cases": [
+        {
+          "round": 1,
+          "case_id": "0a528a5686be466948989a74",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+          "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 4,
+          "case_id": "b9de929723b4e4b182c48cb1",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "3ee674584b8bfd7707ee1a81e97fbae4185030ccd8031e726513c1d3da28d7dc",
+          "actions_sha256": "784936929aedadf33a1dae73b066b584f2ea9d17e95bb527eb07cd2ab02923e6",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 2,
+          "case_id": "d04d88bea35e5cdb77439944",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "497e3444f85d3dc13e7b9f29a3c11f3f455d8a550c776a0be986e75327a72e26",
+          "actions_sha256": "2e16c8d7380bf4ec732e99e581044f0275c8583ebe76eecacc84e387bea906d5",
+          "task_success": false,
+          "instruction_success": false
+        },
+        {
+          "round": 3,
+          "case_id": "e1496842a4ede3dbc8881d0a",
+          "task": "stack_blocks",
+          "action_count": 1000,
+          "prediction_sha256": "82cf336cbbf878fcc2f5de0e0972142ab251a85cd0c43682f27cb22e1bebeb31",
+          "actions_sha256": "0bf882e4715463953587858430b21d6bf22deed7554c4aecc81a11a8d733df02",
+          "task_success": false,
+          "instruction_success": false
+        }
+      ],
+      "completion_order": [
+        {
+          "worker_id": 0,
+          "worker_pid": 160182,
+          "simulator_pid": 160188,
+          "case_id": "0a528a5686be466948989a74",
+          "task": "stack_blocks",
+          "rss_kib": 3073076,
+          "sample_unix_ns": 1796034844682759923,
+          "completion_mtime_ns": 1796034844677985236
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 160182,
+          "simulator_pid": 160188,
+          "case_id": "b9de929723b4e4b182c48cb1",
+          "task": "stack_blocks",
+          "rss_kib": 3128788,
+          "sample_unix_ns": 1796034953677897383,
+          "completion_mtime_ns": 1796034953676647827
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 160182,
+          "simulator_pid": 160188,
+          "case_id": "d04d88bea35e5cdb77439944",
+          "task": "stack_blocks",
+          "rss_kib": 3127116,
+          "sample_unix_ns": 1796035072719575265,
+          "completion_mtime_ns": 1796035072718371461
+        },
+        {
+          "worker_id": 0,
+          "worker_pid": 160182,
+          "simulator_pid": 160188,
+          "case_id": "e1496842a4ede3dbc8881d0a",
+          "task": "stack_blocks",
+          "rss_kib": 3163468,
+          "sample_unix_ns": 1796035176552128068,
+          "completion_mtime_ns": 1796035176551002646
+        }
+      ]
+    }
+  ],
+  "clean_build": {
+    "attempts": {
+      "mirror": {
+        "build_exit": 1,
+        "at": "2026-11-30T10:25:03.641415+00:00"
+      },
+      "pypi": {
+        "build_exit": 143,
+        "at": "2026-11-30T10:42:18.831448+00:00",
+        "status": "error",
+        "observed_at": "2026-11-30T10:42:18.844298+00:00"
+      },
+      "cached": {
+        "build_exit": 143,
+        "at": "2026-11-30T10:45:04.176233+00:00",
+        "status": "error",
+        "observed_at": "2026-11-30T10:45:04.190621+00:00"
+      },
+      "wheelhouse": {
+        "status": "pending",
+        "observed_at": "2026-11-30T10:47:17.715307+00:00"
+      }
+    },
+    "passed": false,
+    "passing_attempts": []
+  }
+}

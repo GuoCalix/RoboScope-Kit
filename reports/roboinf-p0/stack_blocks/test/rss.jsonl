@@ -1,0 +1,4 @@
+{"worker_id": 0, "worker_pid": 151542, "simulator_pid": 151547, "case_id": "0a528a5686be466948989a74", "task": "stack_blocks", "rss_kib": 3060324, "sample_unix_ns": 1796034360997702410, "completion_mtime_ns": 1796034360993044986}
+{"worker_id": 0, "worker_pid": 151542, "simulator_pid": 151547, "case_id": "b9de929723b4e4b182c48cb1", "task": "stack_blocks", "rss_kib": 3113828, "sample_unix_ns": 1796034462763681788, "completion_mtime_ns": 1796034462761663621}
+{"worker_id": 0, "worker_pid": 151542, "simulator_pid": 151547, "case_id": "d04d88bea35e5cdb77439944", "task": "stack_blocks", "rss_kib": 3156572, "sample_unix_ns": 1796034566965576225, "completion_mtime_ns": 1796034566964297054}
+{"worker_id": 0, "worker_pid": 151542, "simulator_pid": 151547, "case_id": "e1496842a4ede3dbc8881d0a", "task": "stack_blocks", "rss_kib": 3150568, "sample_unix_ns": 1796034667357558218, "completion_mtime_ns": 1796034667355907315}

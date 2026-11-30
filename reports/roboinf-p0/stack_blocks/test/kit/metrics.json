@@ -1,0 +1,15 @@
+{
+  "active_stage": null,
+  "autotune_s": 0.00017941370606422424,
+  "checkpoint_prepare_s": 0.0002512349747121334,
+  "completed_stages": [
+    "checkpoint_prepare_s",
+    "autotune_s",
+    "policy_load_s",
+    "runtime_prepare_s",
+    "evaluation_s"
+  ],
+  "evaluation_s": 435.42451336514205,
+  "policy_load_s": 7.7164967390708625,
+  "runtime_prepare_s": 0.4022456491366029
+}

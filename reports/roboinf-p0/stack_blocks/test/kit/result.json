@@ -1,0 +1,203 @@
+{
+  "sdk_version": 1,
+  "runtime": {
+    "output_dir": "$LOCAL_PATH",
+    "gpu_devices": [
+      "0"
+    ],
+    "replicas": 1,
+    "concurrency": 1,
+    "base_port": 16694,
+    "ready_timeout_s": 300.0,
+    "poll_interval_s": 0.2,
+    "probe_limits": null,
+    "shard_index": null,
+    "shard_count": null,
+    "shard_episodes": 500,
+    "shard_build": null,
+    "profile": false,
+    "task_seconds": null,
+    "host_memory_bytes": null
+  },
+  "phase_timings": {
+    "policy_load_s": 7.716492208652198,
+    "runtime_prepare_s": 0.4022441292181611,
+    "evaluation_s": 435.4244939307682
+  },
+  "item_timeline": {
+    "completion_s": {
+      "0a528a5686be466948989a74": 129.09806329477578,
+      "b9de929723b4e4b182c48cb1": 230.73342810291797,
+      "d04d88bea35e5cdb77439944": 335.02246645791456,
+      "e1496842a4ede3dbc8881d0a": 435.4237635708414
+    },
+    "worker_id": {
+      "0a528a5686be466948989a74": 0,
+      "b9de929723b4e4b182c48cb1": 0,
+      "d04d88bea35e5cdb77439944": 0,
+      "e1496842a4ede3dbc8881d0a": 0
+    }
+  },
+  "record_success": {
+    "0a528a5686be466948989a74": false,
+    "b9de929723b4e4b182c48cb1": false,
+    "d04d88bea35e5cdb77439944": false,
+    "e1496842a4ede3dbc8881d0a": false
+  },
+  "inference": {
+    "adapter": "PolicyProcessAdapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "checkpoint_path": "$LOCAL_PATH",
+    "load_timeout_s": 300.0,
+    "replica_vram_bytes": {
+      "0": 0
+    },
+    "replicas": {
+      "0": {
+        "supported_benchmarks": [
+          "roboinf"
+        ],
+        "required_features": [
+          "images.head",
+          "images.left_wrist",
+          "images.right_wrist",
+          "state.joints",
+          "language.instruction"
+        ],
+        "supported_suites": {
+          "roboinf": [
+            "test",
+            "test_random"
+          ]
+        },
+        "max_batch_size": 1,
+        "supported_action_chunk_sizes": [
+          40
+        ],
+        "action_representations": {
+          "roboinf": "roboinf.joint14_absolute"
+        },
+        "observation_strides": {},
+        "step_observation_updates": [],
+        "coalesce_action_requests": false
+      }
+    },
+    "execution_contract": {
+      "benchmark": "roboinf",
+      "action_representation": "roboinf.joint14_absolute",
+      "action_representation_source": "policy",
+      "observation_stride": 1,
+      "observation_stride_source": "safe_default",
+      "step_observation_updates": false,
+      "eval_mode": "strict",
+      "active_fast_optimizations": [],
+      "image_sizes": {},
+      "canonical_observations": true
+    }
+  },
+  "policy_io": {
+    "benchmark": "roboinf",
+    "action_representation": "roboinf.joint14_absolute",
+    "action_representation_source": "policy",
+    "observation_stride": 1,
+    "observation_stride_source": "safe_default",
+    "step_observation_updates": false,
+    "eval_mode": "strict",
+    "active_fast_optimizations": [],
+    "image_sizes": {},
+    "canonical_observations": true
+  },
+  "benchmark": {
+    "adapter": "Adapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "protocol": "roboinf-test-v1",
+    "formal": false
+  },
+  "result": {
+    "state": "complete",
+    "episodes": 4,
+    "successes": 0,
+    "failures": 4,
+    "total_steps": 4000,
+    "total_episodes": 4,
+    "success_rate": 0.0,
+    "completed_items": 4,
+    "elapsed_s": 437.0268514091149,
+    "steps_per_s": 9.152755687900447,
+    "episodes_per_s": 0.009152755687900447,
+    "steady_steps_per_s": 9.793497565814269,
+    "steady_window": {
+      "steps_per_s": 9.793497565814269,
+      "workers": 1,
+      "measured_workers": 1,
+      "measured_items": 3,
+      "window_s": 306.3257002760656
+    }
+  },
+  "official_result": {
+    "tasks": {
+      "stack_blocks": {
+        "cases": 4,
+        "TR": 0,
+        "JR": 0
+      }
+    },
+    "formal": false,
+    "macro_TR": 0,
+    "macro_JR": 0
+  },
+  "resources": {
+    "elapsed_s": 437.0268514091149,
+    "cpu": {
+      "cpu_cores": 0.003779390201481682,
+      "throttle_time_ratio": 0.0,
+      "throttle_period_ratio": 0.0
+    },
+    "gpu": {
+      "mean_utilization": 0.15950653120464442,
+      "peak_memory_bytes": 10925113344.0,
+      "gpu_util_avg": {
+        "0": 15.950653120464441
+      },
+      "gpu_util_max": {
+        "0": 100.0
+      },
+      "gpu_mem_mib_max": {
+        "0": 10419.0
+      }
+    },
+    "gpu_samples": 689,
+    "host": {
+      "peak_memory_bytes": 88891797504,
+      "limit_bytes": 1288490188800
+    }
+  },
+  "recovery": {
+    "worker_failures": [],
+    "planned_recycles": 0,
+    "oom_events": 0,
+    "initial_workers_per_gpu": {
+      "0": 1
+    },
+    "final_workers_per_gpu": {
+      "0": 1
+    }
+  },
+  "autotune": {
+    "k": 1,
+    "g": 1,
+    "mode": "fixed"
+  },
+  "run_cache": {
+    "mode": "off",
+    "key": "44136fa355b3678a1146ad16f7e8649e",
+    "path": "$LOCAL_PATH"
+  },
+  "cuda_mps": {
+    "enabled": false
+  },
+  "eval_mode": "strict",
+  "active_fast_optimizations": []
+}
