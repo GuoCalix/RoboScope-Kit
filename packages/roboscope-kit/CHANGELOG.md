@@ -2,6 +2,29 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
+## 0.10.0b1 - 2026-11-30
+
+- `roboscope eval --policy` takes the command that starts the Policy, as typed in a terminal, and is the only
+  Policy option: `--policy-config`, `--policy-python` and `--policy-cwd` are removed. A script alone runs with
+  the Python that runs `roboscope`; a quoted command may name another Python, arguments and environment
+  variables. The Policy starts in the current directory, which for a script was the script's directory before.
+  When the Policy's Python cannot import `roboscope_kit`, this installation's copy is put on its `PYTHONPATH`,
+  also in front of a `PYTHONPATH` the command sets.
+
+  | `roboscope-policy.json` | `--policy` |
+  | --- | --- |
+  | `"command": ["/usr/bin/env", "A=1", "/env/bin/python", "/p/policy.py", "--x"]` | `"A=1 /env/bin/python /p/policy.py --x"` |
+  | `"cwd": "/p"` | run `roboscope eval` in `/p` |
+  | `"benchmark_config": {"metaworld": {...}}` | `{"metaworld": {...}}` in `benchmark-config.json` beside the Policy script |
+
+- `roboscope eval --checkpoint-source` is now `--checkpoint`, and `--benchmark-manifest` of `roboscope eval` and
+  `roboscope merge` is now `--runtime`. Both take what they took. The deprecated module commands keep the old names.
+  An option of an earlier version is refused with what replaces it.
+- MetaWorld accepts `--policy`. Cameras other than its default are read from `benchmark-config.json` beside the
+  Policy script, which holds what `benchmark_config` held.
+- The examples' `roboscope-policy.json` files are removed. The deprecated
+  `python -m roboscope_kit.runtime.benchmark` still reads such a file from `--policy-config`.
+
 ## 0.9.0b9 - 2026-11-30
 
 - `roboscope build toy` needs no install directory: it installs into `$ROBOSCOPE_HOME/toy`, else
