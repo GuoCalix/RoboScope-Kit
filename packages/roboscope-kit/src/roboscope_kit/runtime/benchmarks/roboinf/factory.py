@@ -9,6 +9,7 @@ from collections import defaultdict
 from statistics import mean
 
 from roboscope_kit.runtime.benchmark import ProcessSpec, WorkItem
+from roboscope_kit.runtime.benchmark.autotune import probe_items_per_worker
 from roboscope_kit.runtime.benchmark.kit_path import kit_import_root
 
 
@@ -125,7 +126,10 @@ class Factory:
 
     def create_probe(self, request, manifest, concurrency):
         self.validate_suite(request.suite)
-        return Adapter(manifest, cases(manifest)[:concurrency], request.suite)
+        rows = cases(manifest)
+        items_per_worker = probe_items_per_worker(manifest.defaults)
+        count = max(concurrency, items_per_worker * concurrency) if items_per_worker > 0 else concurrency
+        return Adapter(manifest, rows[: min(count, len(rows))], request.suite)
 
     def self_test(self, manifest, output_dir):
         row = cases(manifest)[0]

@@ -213,3 +213,64 @@ def test_schedule_selected_cases_by_descending_budget_with_stable_ties():
     items = Adapter(manifest, rows, "test").work_items()
     assert [item.ordinal for item in items] == list(range(4))
     assert [item.item_id for item in items] == ["2", "1", "3", "0"]
+
+
+def test_manifest_autotune_defaults_and_probe_sizing(monkeypatch):
+    from types import SimpleNamespace
+
+    import roboscope_kit.runtime.benchmarks.roboinf.factory as roboinf_factory
+    from roboscope_kit.runtime.benchmark.autotune import resolve_limits
+    from roboscope_kit.runtime.benchmark.manifest import load_benchmark_manifest
+
+    manifest_path = Path(__file__).resolve().parents[3] / "benchmarks/roboinf/benchmark-manifest.json"
+    manifest = load_benchmark_manifest(manifest_path)
+    limits = resolve_limits(manifest.defaults)
+    assert limits.candidate_timeout_s == 1800.0
+    assert limits.total_budget_s == 1800.0
+    assert limits.replica_memory_backoff is True
+
+    fake_rows = [{"case_id": str(i), "task": "place_bottle"} for i in range(10)]
+    monkeypatch.setattr(roboinf_factory, "cases", lambda _manifest: fake_rows)
+    request = SimpleNamespace(suite="test")
+    factory = Factory()
+
+    assert len(factory.create_probe(request, manifest, concurrency=1).rows) == 3
+    assert len(factory.create_probe(request, manifest, concurrency=2).rows) == 6
+    assert len(factory.create_probe(request, manifest, concurrency=4).rows) == 10
+
+    elapsed_manifest = SimpleNamespace(
+        defaults={**manifest.defaults, "autotune_throughput_estimator": "elapsed"}
+    )
+    assert len(factory.create_probe(request, elapsed_manifest, concurrency=4).rows) == 4
+
+
+def test_simulator_oom_stderr_is_classified_as_worker_oom(tmp_path):
+    import sys
+
+    from roboscope_kit.runtime.benchmark import ProcessSpec
+    from roboscope_kit.runtime.benchmark.processes import ProcessFailureKind, start_process
+
+    fake_sim = tmp_path / "oom_sim.py"
+    fake_sim.write_text(
+        "import sys\n"
+        "sys.stderr.write('RuntimeError: cannot create buffer\\n')\n"
+        "sys.stderr.flush()\n"
+        "raise SystemExit(1)\n",
+        encoding="utf-8",
+    )
+    worker_script = (
+        "import sys\n"
+        "from roboscope_kit.runtime.benchmarks.roboinf.rollout import simulator\n"
+        f"with simulator((sys.executable, {str(fake_sim)!r})) as ch:\n"
+        "    ch.recv_bytes()\n"
+    )
+    spec = ProcessSpec(
+        command=(sys.executable, "-c", worker_script),
+        env={"PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")},
+    )
+    managed = start_process(spec, tmp_path / "worker.log", ready_timeout_s=5.0, wait_until_ready=False)
+    try:
+        assert managed.process.wait(timeout=15) != 0
+        assert managed.failure_kind() == ProcessFailureKind.OOM
+    finally:
+        managed.stop()

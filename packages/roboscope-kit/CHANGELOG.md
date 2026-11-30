@@ -8,6 +8,8 @@ Platform-only release notes from earlier versions are omitted; other changes rel
   observation per forward and per-episode random streams. External clients remain explicit.
 - Cap RoboInF Worker-side CPU thread pools at one and label predictions from the Policy's optional
   `policy_name` capability instead of requiring a benchmark environment variable.
+- Configure RoboInF autotune defaults (`autotune_candidate_timeout_s`, `autotune_total_budget_s`,
+  and `autotune_replica_memory_backoff`) and size autotune probes using `probe_items_per_worker`.
 
 ## 0.9.0b3 - 2026-11-30
 
