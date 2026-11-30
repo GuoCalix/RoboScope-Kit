@@ -5,6 +5,7 @@ import pytest
 from benchmarks.roboinf.compare_clear import compare
 
 from roboscope_kit import PolicyCapabilities, get_benchmark_spec, negotiate_policy_action_contract
+from roboscope_kit.runtime.benchmark.adapters import WorkerContext
 from roboscope_kit.runtime.benchmarks.roboinf.factory import Adapter, Factory
 
 
@@ -44,6 +45,25 @@ def test_simulator_exit_status_does_not_mask_policy_errors():
         raise ValueError("Policy failed")
     with pytest.raises(RuntimeError, match="Simulator exited with status 1"), simulator(command):
         pass
+
+
+@pytest.mark.parametrize(("policy_name", "method"), [("gr00t", "gr00t"), (None, "policy")])
+def test_worker_uses_policy_name_and_caps_cpu_threads(tmp_path, policy_name, method):
+    from types import SimpleNamespace
+
+    caps = PolicyCapabilities(("roboinf",), (), policy_name=policy_name)
+    assert PolicyCapabilities.from_dict(caps.to_dict()).policy_name == policy_name
+    contract = negotiate_policy_action_contract(get_benchmark_spec("roboinf", "test"), caps)
+    worker = WorkerContext(
+        worker_id=0, gpu_slot=0, gpu_device="2", replica_id=0, replica_port=0,
+        replica_socket=tmp_path / "policy.sock", queue_dir=tmp_path, state_dir=tmp_path,
+        output_dir=tmp_path, execution_contract=contract,
+    )
+    adapter = Adapter(SimpleNamespace(runtime_path=lambda name: tmp_path / name), [], "test")
+    spec = adapter.worker_process(worker)
+    assert spec.command[spec.command.index("--method") + 1] == method
+    for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+        assert spec.env[variable] == "1"
 
 
 @pytest.mark.parametrize("domain", ["test", "test_random"])

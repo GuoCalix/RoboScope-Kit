@@ -42,9 +42,6 @@ class Adapter:
         }
 
     def worker_process(self, context):
-        method = os.environ.get("ROBOSCOPE_ROBOINF_METHOD", "").strip()
-        if not method:
-            raise ValueError("Set ROBOSCOPE_ROBOINF_METHOD to the policy identifier")
         m = self.manifest
         args = {
             "python": m.runtime_path("python"),
@@ -56,7 +53,7 @@ class Adapter:
             "state-dir": context.state_dir,
             "output": context.output_dir,
             "queue-dir": context.queue_dir,
-            "method": method,
+            "method": context.execution_contract.policy_name or "policy",
             "domain": self.suite,
             "action-spec": context.execution_contract.action_representation.removeprefix("roboinf."),
         }
@@ -71,6 +68,10 @@ class Adapter:
                 "CUDA_VISIBLE_DEVICES": str(context.gpu_device),
                 "PYTHONDONTWRITEBYTECODE": "1",
                 "PYTHONPATH": os.pathsep.join([str(kit_import_root()), str(m.runtime_path("source"))]),
+                "OMP_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "NUMEXPR_NUM_THREADS": "1",
             },
         )
 
