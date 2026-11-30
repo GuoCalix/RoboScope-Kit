@@ -1,0 +1,63 @@
+{
+  "kit_head": "e1cd6d176015944a35aaf5c5ffa68313b04bc0eb",
+  "upstream_head": "d9922020e6b32136b759cfe82d1e0e5536a7a0a6",
+  "domain": "test",
+  "gpu": "0",
+  "endpoint": [
+    "$MODEL_PY",
+    "-u",
+    "$REPORT/measure_endpoint.py",
+    "$RT/RoboInF/examples/groot/serve.py",
+    "$OUTPUT/test/forward-counts.bin",
+    "--checkpoint",
+    "$CKPT",
+    "--port",
+    "29667",
+    "--seed",
+    "0",
+    "--shared",
+    "--max-batch-size",
+    "1"
+  ],
+  "kit": [
+    "$MODEL_PY",
+    "-u",
+    "$REPORT/select_four_rounds.py",
+    "$KIT/benchmarks/roboinf/review-sample-v1.json",
+    "--benchmark",
+    "roboinf",
+    "--suite",
+    "test",
+    "--checkpoint-source",
+    "$CKPT",
+    "--benchmark-manifest",
+    "$RT/benchmark-manifest.json",
+    "--policy-config",
+    "$OUTPUT/test/policy.json",
+    "--output-dir",
+    "$OUTPUT/test/kit",
+    "--concurrency",
+    "4",
+    "--replicas",
+    "1",
+    "--run-cache",
+    "off"
+  ],
+  "monitor": [
+    "nvidia-smi",
+    "-i",
+    "0",
+    "--query-gpu=timestamp,memory.used",
+    "--format=csv,noheader,nounits",
+    "-lms",
+    "200"
+  ],
+  "observer": [
+    "python3",
+    "-u",
+    "$REPORT/observe_rss.py",
+    "$OUTPUT/test/kit",
+    "$OUTPUT/test/rss.jsonl",
+    "32"
+  ]
+}

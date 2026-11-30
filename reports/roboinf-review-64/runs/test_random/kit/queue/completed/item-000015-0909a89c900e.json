@@ -1,0 +1,28 @@
+{
+  "item_id": "d0bb1c22b1e9b017093ac7ad",
+  "group_id": "press_buttons",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "d0bb1c22b1e9b017093ac7ad",
+      "success": false,
+      "steps": 600,
+      "elapsed_s": 114.6412489451468,
+      "metadata": {
+        "task": "press_buttons",
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "domain": "test_random",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "e647e3cf274dbd470778d6c70d4a4b9b6591c3a8911072cec05709e76f903363",
+        "action_count": 600,
+        "physics_steps": 46589,
+        "samples": 46590,
+        "passive_steps": 250,
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1"
+      }
+    }
+  ],
+  "metadata": {}
+}

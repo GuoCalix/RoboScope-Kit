@@ -1,0 +1,28 @@
+{
+  "item_id": "877de6dbcbcf4dc0088a4a35",
+  "group_id": "place_bottle",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "877de6dbcbcf4dc0088a4a35",
+      "success": true,
+      "steps": 400,
+      "elapsed_s": 50.91219914611429,
+      "metadata": {
+        "task": "place_bottle",
+        "case_id": "877de6dbcbcf4dc0088a4a35",
+        "domain": "test_random",
+        "task_success": true,
+        "instruction_success": true,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "b25bfce574b2ba67cebc92cb2bce1a4f626ca805d45f2ebaf98659e620221305",
+        "action_count": 400,
+        "physics_steps": 35879,
+        "samples": 35880,
+        "passive_steps": 250,
+        "prediction_sha256": "4287fa068e4985d695962841e23cf50e9ac2207d658fcadea49d86b8f52df4b2"
+      }
+    }
+  ],
+  "metadata": {}
+}
