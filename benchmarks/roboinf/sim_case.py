@@ -4,9 +4,13 @@ The simulator interpreter does not import the Kit.
 """
 
 import argparse
+import gc
 import hashlib
 import json
+import os
 import socket
+import sys
+from contextlib import nullcontext
 from multiprocessing.connection import Connection
 from pathlib import Path
 
@@ -18,7 +22,7 @@ from roboinf_benchmark.runner import run_case
 from roboinf_benchmark.suite import load_suite
 
 
-def main():
+def main(argv=None, channel=None):
     parser = argparse.ArgumentParser()
     for name in ("data", "robotwin", "case"):
         parser.add_argument("--" + name, required=True)
@@ -29,14 +33,21 @@ def main():
     parser.add_argument("--action-spec", choices=(JOINT.name,), default=JOINT.name)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--shadow-receipt", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     scenes, cases = load_suite(args.data, args.domain, verify_release=True)
     case = cases[args.case]
     root = Path(args.robotwin).resolve()
+    factory = environment_factory(root)
+    from joint_runtime import install
+
+    settings = tuple(
+        os.environ.get(
+            "ROBOSCOPE_ROBOINF_SIM_SETTINGS", "gripper,camera,resident"
+        ).split(",")
+    )
+    install(root, settings)
     if args.self_test:
-        env = environment_factory(root)(
-            scenes[case["task"], case["scene_id"]], case, args.domain
-        )
+        env = factory(scenes[case["task"], case["scene_id"]], case, args.domain)
         try:
             env.observe().checked_copy()
         finally:
@@ -44,7 +55,9 @@ def main():
         return
     out = Path(args.output).resolve()
     receipt_path = args.shadow_receipt.resolve() if args.shadow_receipt else None
-    with Connection(socket.socket(fileno=args.fd).detach()) as channel:
+    with (
+        nullcontext(channel) if channel is not None else Connection(args.fd)
+    ) as channel:
 
         class Policy:
             def describe(self):
@@ -77,7 +90,7 @@ def main():
             case,
             scenes[case["task"], case["scene_id"]],
             args.domain,
-            environment_factory(root),
+            factory,
             Policy(),
         )
         if receipt_path:
@@ -96,5 +109,19 @@ def main():
         channel.send_bytes(msgpack.packb(["done", row["action_count"]]))
 
 
+def serve(fd):
+    with Connection(socket.socket(fileno=fd).detach()) as channel:
+        while True:
+            try:
+                args = msgpack.unpackb(channel.recv_bytes(), raw=False)
+            except EOFError:
+                return
+            main(args, channel)
+            gc.collect()
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--serve-fd"]:
+        serve(int(sys.argv[2]))
+    else:
+        main()

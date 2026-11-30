@@ -44,5 +44,6 @@ for file in test-cases test-scenes; do
   fi
 done
 PYTHONPATH="$root/RoboInF" "$root/sim-env/bin/python" -m roboinf_benchmark inspect --domain test --data "$root/data"
-install -m644 "$src"/{sim_case.py,shadow.py,benchmark-manifest.json} "$root"
+install -m644 "$src"/{sim_case.py,shadow.py,joint_runtime.py,benchmark-manifest.json} "$root"
+install -m644 "$src/../robotwin/roboscope_robotwin_launcher.py" "$root/robotwin_runtime.py"
 install -m755 "$src/replay-judge.sh" "$root"

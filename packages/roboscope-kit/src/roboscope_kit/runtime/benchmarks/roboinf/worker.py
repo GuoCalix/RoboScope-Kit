@@ -3,13 +3,15 @@
 import argparse
 import hashlib
 import json
+import os
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from roboscope_kit.client import PolicyClient
 from roboscope_kit.runtime.benchmark import EvaluationRecord, WorkerLoop, WorkResult
 
-from .rollout import run_case
+from .rollout import run_case, simulator
 
 
 def check_receipt(receipt, cid, domain, digest, task, steps):
@@ -53,37 +55,44 @@ def main():
     predictions.mkdir(parents=True, exist_ok=True)
     receipts = args.output / "receipts"
     receipts.mkdir(parents=True, exist_ok=True)
-    with PolicyClient(args.policy_socket) as client:
+    command = (str(args.python), str(args.sim))
+    resident = "resident" in os.environ.get(
+        "ROBOSCOPE_ROBOINF_SIM_SETTINGS", "gripper,camera,resident"
+    ).split(",")
+    with (
+        PolicyClient(args.policy_socket) as client,
+        simulator(command) if resident else nullcontext() as persistent,
+    ):
 
         def evaluate(item):
             started = time.monotonic()
             cid, task = item.item_id, item.group_id
             output = predictions / f"{cid}.jsonl"
             receipt_path = receipts / f"{cid}.json"
-            steps = run_case(
-                client,
-                [
-                    str(args.python),
-                    str(args.sim),
-                    "--case",
-                    cid,
-                    "--domain",
-                    args.domain,
-                    "--action-spec",
-                    args.action_spec,
-                    "--data",
-                    str(args.data),
-                    "--robotwin",
-                    str(args.robotwin),
-                    "--method",
-                    args.method,
-                    "--output",
-                    str(output),
-                    "--shadow-receipt",
-                    str(receipt_path),
-                ],
-                task,
-            )
+            with nullcontext(persistent) if resident else simulator(command) as channel:
+                steps = run_case(
+                    client,
+                    channel,
+                    [
+                        "--case",
+                        cid,
+                        "--domain",
+                        args.domain,
+                        "--action-spec",
+                        args.action_spec,
+                        "--data",
+                        str(args.data),
+                        "--robotwin",
+                        str(args.robotwin),
+                        "--method",
+                        args.method,
+                        "--output",
+                        str(output),
+                        "--shadow-receipt",
+                        str(receipt_path),
+                    ],
+                    task,
+                )
             digest = hashlib.sha256(output.read_bytes()).hexdigest()
             decision = json.loads(receipt_path.read_bytes())
             check_receipt(decision, cid, args.domain, digest, task, steps)
@@ -92,7 +101,9 @@ def main():
             return WorkResult(cid, task, args.worker_id, (record,))
 
         WorkerLoop(
-            worker_id=args.worker_id, queue_dir=args.queue_dir, state_dir=args.state_dir,
+            worker_id=args.worker_id,
+            queue_dir=args.queue_dir,
+            state_dir=args.state_dir,
             poll_interval_s=0.05,
             prefer_previous_group=False,
         ).run(evaluate)
