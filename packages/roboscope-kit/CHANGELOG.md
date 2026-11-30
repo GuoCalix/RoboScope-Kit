@@ -9,8 +9,7 @@ Platform-only release notes from earlier versions are omitted; other changes rel
 - Schedule selected cases by descending action budget, reuse the SAPIEN engine and renderer within
   a worker, skip expert cuRobo warmup and unread front-camera rendering, and share one GR00T
   model across workers with independent episode random streams. Inference stays at batch size one.
-- Default the shipped RoboInF manifest to fast mode; other manifests still default to strict.
-  Retain standalone replay, with optional export of the reconstructed per-step checker evidence.
+- Retain standalone replay, with optional export of the reconstructed per-step checker evidence.
 
 ## 0.9.0b2 - 2026-11-30
 

@@ -18,17 +18,20 @@ def simulator(command):
     with parent, child:
         proc = subprocess.Popen([*command, "--serve-fd", str(child.fileno())], pass_fds=(child.fileno(),))
         child.close()
+        completed = False
         try:
             with Connection(parent.detach()) as channel:
                 yield channel
+            completed = True
         finally:
             try:
                 rc = proc.wait(timeout=12)
             except subprocess.TimeoutExpired:
                 proc.kill()
-                proc.wait()
-                raise
-            if rc:
+                rc = proc.wait()
+                if completed:
+                    raise
+            if completed and rc:
                 raise RuntimeError(f"Simulator exited with status {rc}")
 
 

@@ -25,7 +25,7 @@ from roboscope_kit.benchmark_specs import (
     benchmark_rendered_image_features,
     get_benchmark_spec,
 )
-from roboscope_kit.policy import DEFAULT_EVAL_MODE, EVAL_MODES, validate_eval_mode
+from roboscope_kit.policy import DEFAULT_EVAL_MODE, EVAL_MODES
 from roboscope_kit.policy_config import PolicyRuntimeConfig, load_policy_runtime_config
 from roboscope_kit.runtime.benchmarks.metaworld.config import resolve_evaluation_config
 
@@ -96,9 +96,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--eval-mode",
         choices=EVAL_MODES,
-        help="override the benchmark manifest's evaluation mode: strict or fast "
-        "(throughput optimizations that may change individual predictions); "
-        "default: fast for the shipped RoboInF manifest, strict otherwise",
+        default=DEFAULT_EVAL_MODE,
+        help="evaluation consistency mode: strict (default, protocol-faithful) or fast "
+        "(opt-in throughput optimizations that may introduce small numeric or per-episode differences)",
     )
     parser.add_argument(
         "--shard-index",
@@ -222,10 +222,6 @@ def _main(argv: list[str] | None) -> int:
         if args.autotune_strategy not in (None, *autotune_strategies()):
             raise ValueError(f"--autotune-strategy must be one of {autotune_strategies()}")
         manifest = load_benchmark_manifest(args.benchmark_manifest)
-        args.eval_mode = validate_eval_mode(
-            args.eval_mode if args.eval_mode is not None
-            else manifest.defaults.get("eval_mode", DEFAULT_EVAL_MODE)
-        )
         if args.autotune_strategy is not None:
             manifest = replace(
                 manifest,

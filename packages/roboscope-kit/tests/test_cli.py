@@ -96,8 +96,7 @@ def test_eval_leaves_runtime_defaults_to_the_runtime(home):
     for name in ("--episodes", "--eval-mode", "--run-cache", "--concurrency", "--shard-index"):
         assert name not in argv
     parsed = runtime_cli.parse_args(argv)
-    # The runtime resolves an omitted mode after loading the benchmark manifest.
-    assert parsed.eval_mode is None and parsed.run_cache == "use"
+    assert parsed.eval_mode == "strict" and parsed.run_cache == "use"
 
 
 def test_default_output_directory_is_new_and_names_the_run(home):

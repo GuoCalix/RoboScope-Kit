@@ -34,24 +34,16 @@ def test_worker_reuses_simulator_but_starts_distinct_policy_episodes(tmp_path):
     assert len(set(opened)) == 2 and opened == closed
 
 
-@pytest.mark.parametrize(("benchmark", "override", "expected"), [
-    ("roboinf", [], "fast"),
-    ("roboinf", ["--eval-mode", "strict"], "strict"),
-    ("libero", [], "strict"),
-    ("libero", ["--eval-mode", "fast"], "fast"),
-])
-def test_manifest_eval_mode_and_cli_override(benchmark, override, expected, tmp_path, monkeypatch):
-    from roboscope_kit.runtime.benchmark import cli
+def test_simulator_exit_status_does_not_mask_policy_errors():
+    import sys
 
-    def check_mode(args, *_):
-        assert args.eval_mode == expected
-        raise ValueError("preflight reached")
+    from roboscope_kit.runtime.benchmarks.roboinf.rollout import simulator
 
-    monkeypatch.setattr(cli, "_preflight_evaluation", check_mode)
-    manifest = Path(__file__).resolve().parents[3] / f"benchmarks/{benchmark}/benchmark-manifest.json"
-    assert cli.main(["--benchmark", benchmark, "--benchmark-manifest", str(manifest),
-                     "--output-dir", str(tmp_path), *override]) == 1
-    assert "preflight reached" in (tmp_path / "errors.jsonl").read_text()
+    command = (sys.executable, "-c", "raise SystemExit(1)")
+    with pytest.raises(ValueError, match="Policy failed"), simulator(command):
+        raise ValueError("Policy failed")
+    with pytest.raises(RuntimeError, match="Simulator exited with status 1"), simulator(command):
+        pass
 
 
 @pytest.mark.parametrize("domain", ["test", "test_random"])

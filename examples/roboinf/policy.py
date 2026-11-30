@@ -54,7 +54,7 @@ class RoboInFPolicy(Policy):
             session = self.native
         self.sessions[context.episode_id] = (session, context.metadata["seed"])
 
-    def _request(self, obs):
+    def act(self, obs):
         session, seed = self.sessions[obs.episode_id]
         f = obs.features
         if seed is not None:
@@ -67,10 +67,6 @@ class RoboInFPolicy(Policy):
             obs.step,
             obs.timestamp_s,
         )
-        return session, observation
-
-    def act(self, obs):
-        session, observation = self._request(obs)
         return ActionChunk(session.predict(observation).checked(JOINT.name))
 
     def end_episode(self, episode_id):

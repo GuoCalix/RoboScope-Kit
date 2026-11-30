@@ -110,8 +110,8 @@ limit or macro scoring.
 Each worker keeps one simulator process and shares its SAPIEN engine and renderer across
 cases. Each case still gets a fresh scene, robot and cameras. The joint-action runner keeps
 MPLib TOPP and gripper interpolation, skips cuRobo warmup, and does not render the unread
-front camera. These changes do not shorten episodes. The manifest defaults to `--eval-mode fast`;
-the GR00T example serves one observation per forward in both fast and strict mode.
+front camera. These changes do not shorten episodes. The GR00T example serves one
+observation per forward. Live scoring works in the Kit's default `strict` mode.
 
 To replay a saved prediction in a second simulator and keep the replay's per-step checker
 inputs, use a new audit directory:

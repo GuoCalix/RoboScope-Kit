@@ -65,9 +65,9 @@ Every timed run wrote the published prediction bytes and the published judgments
 | Complete scored worker, separate sessions | 179.06, 175.84, 176.24 | 95.77, 91.15, 91.74 | 176.24 → 91.74 |
 
 The first row compares Kit `596b5ba` with `57da197`, whose live arm also ran the replay
-judge outside the timer. The second row compares the 0.8.0b100 worker with the worker in
-0.8.0b102, in separate sessions on the same GPU. Both rows time one case, so they give
-single-episode latency, not a suite throughput comparison.
+judge outside the timer. The second row compares the replay worker at `596b5ba` with the
+live worker published at `acafebc7`, in separate sessions on the same GPU. Both rows time
+one case, so they give single-episode latency, not a suite throughput comparison.
 
 ## Where the time went before this change
 
