@@ -31,6 +31,10 @@ failed, so this replay provides no positive-case evidence for Orient Fan.
 This checks the judge on recorded actions, not the model on 861 fresh rollouts.
 [Predictions, receipts and offline verifier](https://github.com/SJTU-DeepVisionLab/RoboInF/tree/775d60ae22e604474dcd6f3091c5f5e94d8ce78e/reports/groot-clear-861/public-replay).
 
+**64 GR00T rollouts with live scoring.** Kit `e1cd6d1` ran the same 64 cases at K4/g1 with one shared GR00T
+model. All **64/64** matched the Kit and native records above on prediction bytes, TR and JR.
+[Per-case records and verifier](https://github.com/GuoCalix/RoboScope-Kit/tree/4c652610a59d477efa8a9cc43516a5bf36641420/reports/roboinf-review-64).
+
 A [maintainer independently built `bbd0d3f` in an empty directory](https://github.com/MINT-SJTU/RoboScope-Kit/pull/217#pullrequestreview-6102535125)
 on an RTX 4090D, self-tested both domains, checked 80 sample judgments, and
 physically replayed 56 historical cases. All 16 fresh first-round predictions
@@ -82,7 +86,8 @@ roboscope eval roboinf test_random \
 ```
 
 Replace `--quick-test` with `--concurrency 1 --replicas 1` for the full suite
-with one stateful endpoint; use a new output directory for each
+with one stateful endpoint, or with `--concurrency 4 --replicas 1` for a
+[shared GR00T endpoint](../../examples/roboinf/README.md). Use a new output directory for each
 domain. The policy receives three RGB views, measured joint/gripper state and
 the instruction. Each episode uses seed 0, at most 20 executed actions per
 chunk and the native action limit followed by exactly 250 passive physics
@@ -124,5 +129,6 @@ PYTHONPATH="$RT/RoboInF" "$RT/sim-env/bin/python" -m roboinf_benchmark.checker "
 Omit `--evidence` for a receipt only. Replay does not query the policy or overwrite the rollout
 receipt.
 
-[THROUGHPUT.md](THROUGHPUT.md) gives the measured latency, the time split and the agreement with
+On one A100, 16 episodes take 477 s at K4/g1, against 3,597 s with the previous replay-scored worker at
+K1/g1 (7.53×). [THROUGHPUT.md](THROUGHPUT.md) gives the full comparison, the time split and the agreement with
 the replay judge.

@@ -47,6 +47,18 @@ A was timed at `9e8a60f`, B at `6b624c3` with the release-order-only patch,
 and C/D at `fd0d35e`. The delivery branch then removed D, removed ablation
 switches and reconciled the new CLI; the table describes the measured commits.
 
+## Agreement on the merged code, November 30, 2026
+
+The same GPU, `e1cd6d1`, K4/g1, strict, batch size 1: rounds 1-4 of the published sample, 32 cases in each
+domain, one evaluation per domain. All **64/64** episodes matched the released Kit and native records on
+prediction bytes, action hash and count, TR and JR (`test`: 8 TR, 3 JR; `test_random`: 7 TR, 6 JR).
+
+Each simulator process ran 7-9 cases, 56 of the 64 in a reused process. They cover every task except
+`stack_blocks`, whose four cases per domain each opened a process. Process RSS was 2,986-2,999 MiB after the first
+case and at most 3,333 MiB (case 6). Board memory had a median of 21,448 MiB in both halves of each run and
+a peak of 21,672 MiB. A full domain runs about 215 cases per process at K4, which is not measured.
+[Per-case records, memory traces and verifier](https://github.com/GuoCalix/RoboScope-Kit/tree/4c652610a59d477efa8a9cc43516a5bf36641420/reports/roboinf-review-64).
+
 ## Earlier single-episode measurements
 
 Measured on November 29, 2026 on one NVIDIA A100-SXM4-80GB (driver 570.133.20, 72
