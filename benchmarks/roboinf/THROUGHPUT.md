@@ -2,7 +2,7 @@
 
 Measured on November 29, 2026 on one NVIDIA A100-SXM4-80GB (driver 570.133.20, 72
 logical Intel Xeon CPUs at 2.90 GHz), with the simulator and GR00T N1.7 C2C 30K on the
-same GPU. Unless noted, K=1/g=1, batch width one, no MPS and no run cache. Simulator: Python 3.10.20,
+same GPU. Unless noted, K=1/g=1, batch size 1, no MPS and no run cache. Simulator: Python 3.10.20,
 SAPIEN 3.0.0b1, torch 2.4.1. Model: Python 3.12.13, torch 2.8.0+cu128, FlashAttention 2.8.3.
 
 The timed case is round 1 `test_random` Place Bottle: 400 actions and 250 passive physics steps.
@@ -36,12 +36,12 @@ The replay process is the second simulator that live scoring removes.
 
 - **Live scoring and replay:** zero TR or JR disagreements over 861 archived `test` cases
   (175 TR, 54 JR), 32 archived `test_random` cases and 8 fresh `test_random` rollouts.
-- **Shared GR00T endpoint, K=4/g=1, width one:** all 80 fresh runs (five rounds, eight
+- **Shared GR00T endpoint, K=4/g=1, batch size 1:** all 80 fresh runs (five rounds, eight
   tasks, both domains) matched both published Kit and native records on prediction bytes,
   actions, TR and JR.
-- **Batch width two:** on Place Bottle and Orient Fan in both domains, Kit and native matched
-  each other at the same width and order. All four differ from the width-one runs from the
-  first action, and `test_random` Place Bottle changes from TR/JR `0/0` to `1/1`. Use width one
+- **Batch size 2:** on Place Bottle and Orient Fan in both domains, Kit and native matched
+  each other at the same batch size and order. All four differ from the batch-size-1 runs from the
+  first action, and `test_random` Place Bottle changes from TR/JR `0/0` to `1/1`. Use batch size 1
   when comparing with the published predictions.
 
 The per-case records, timers, scripts and commands behind these numbers are in the pull request

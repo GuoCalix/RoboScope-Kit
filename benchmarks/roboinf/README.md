@@ -109,7 +109,7 @@ keeps release order within ties. This does not change quick-test membership, a t
 limit or macro scoring.
 
 The manifest defaults to `--eval-mode fast`, which permits policy batching. The example uses
-batch width one. Use `--eval-mode strict` to compare with the published predictions. Both modes
+batch size 1. Use `--eval-mode strict` to compare with the published predictions. Both modes
 use the same live checker.
 
 To replay a saved prediction in a second simulator and keep the replay's per-step checker
