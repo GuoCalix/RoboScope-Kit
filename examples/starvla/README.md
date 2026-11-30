@@ -19,6 +19,7 @@ with, the Policy file, and the configuration merged into the checkpoint's `confi
 | [`robocasa/`](robocasa/demo.yaml) | [`StarVLA/Qwen3-VL-OFT-Robocasa`](https://huggingface.co/StarVLA/Qwen3-VL-OFT-Robocasa) | `tabletop` | `985c223` | `starvla_policy.py` |
 | [`calvin/`](calvin/demo.yaml) | [`Simplicissimus-S/StarVLA-QwenGR00T_Qwen2.5-VL-3B-Instruct-Action_calvin_D_D`](https://huggingface.co/Simplicissimus-S/StarVLA-QwenGR00T_Qwen2.5-VL-3B-Instruct-Action_calvin_D_D) | `task_D_D` | `985c223` | `starvla_policy.py` |
 | [`metaworld/`](metaworld/demo.yaml) | [`MINT-SJTU/starvla_metaworld_qwenpiv3_baseline_finetune`](https://huggingface.co/MINT-SJTU/starvla_metaworld_qwenpiv3_baseline_finetune) | `mt50` | `985c223` | `starvla_policy.py` |
+| [`simpler_env/`](simpler_env/demo.yaml) | [`StarVLA/Qwen3VL-GR00T-Bridge-RT-1`](https://huggingface.co/StarVLA/Qwen3VL-GR00T-Bridge-RT-1) | `widowx_visual_matching` | `fcb0075` | `starvla_simpler_policy.py` |
 
 StarVLA publishes LIBERO-trained checkpoints for LIBERO-Plus and evaluates them zero-shot; the LIBERO-Plus
 demo does the same. The LIBERO-Pro demo evaluates the LIBERO demo's checkpoint zero-shot with
@@ -53,10 +54,11 @@ below are placeholders.
    ```
 
 4. Edit the Policy process contract: [`libero/roboscope-policy.json`](libero/roboscope-policy.json) for the
-   LIBERO demo, [`roboscope-policy.json`](roboscope-policy.json) for every other demo. Replace the
-   `/path/to/...` placeholders: `command[0]` is the absolute path of the `starVLA` environment's Python,
-   `command[1]` the absolute path of the Policy file in this directory, and `cwd` the StarVLA checkout. The
-   runtime checks that `command[0]` is an executable file and `cwd` an existing directory before every run.
+   LIBERO demo, [`simpler_env/roboscope-policy.json`](simpler_env/roboscope-policy.json) for the SimplerEnv
+   demo, and [`roboscope-policy.json`](roboscope-policy.json) for every other demo. Replace the `/path/to/...`
+   placeholders: `command[0]` is the absolute path of the `starVLA` environment's Python, `command[1]` the
+   absolute path of the Policy file in this directory, and `cwd` the StarVLA checkout. The runtime checks that
+   `command[0]` is an executable file and `cwd` an existing directory before every run.
 5. Evaluate with the benchmark CLI, from any Python environment that has `roboscope-kit` installed. The run
    snapshot is the checkpoint source:
 
@@ -82,12 +84,15 @@ fetch it with `python starvla_base_assets.py <run-snapshot>`.
 | --- | --- |
 | `starvla_policy.py` | The `Policy`: loads one StarVLA run snapshot, preprocesses observations, returns action chunks |
 | `starvla_libero_policy.py` | The LIBERO `Policy` of the technical report: follows the StarVLA `eaa51c4` LIBERO client |
+| `starvla_simpler_policy.py` | Stateful SimplerEnv `Policy` (validated on `widowx_visual_matching`): `AdaptiveEnsembler`, `sxyz` Euler-to-axis-angle, WidowX gripper binarization, `(1, 8)` `float64` actions |
 | `starvla_full_checkpoint.py` | Builds the StarVLA framework from `config.yaml` and strictly loads one full checkpoint |
 | `starvla_base_assets.py` | Fetches the Qwen base-model metadata the framework needs to build, from Hugging Face |
 | `prepare_snapshot.py` | Builds a demo's run snapshot from its `demo.yaml` |
 | `export_starvla_eval_run.py` | Exports your own training run as a self-contained snapshot with relative resource paths |
 | `roboscope-policy.json` | Policy process contract, passed to the runtime with `--policy-config` |
 | `libero/roboscope-policy.json` | Policy process contract of the LIBERO demo |
+| `simpler_env/roboscope-policy.json` | Policy process contract of the SimplerEnv demo |
+| `simpler_env/run_native.sh` | Runs StarVLA's own SimplerEnv evaluator on the episodes and step limits of `widowx_visual_matching` |
 
 
 ## Behavior
@@ -98,7 +103,7 @@ fetch it with `python starvla_base_assets.py <run-snapshot>`.
   chunk boundaries.
 - `act` / `act_batch` resizes each camera image to the 224x224 model input the same way the pinned StarVLA
   client of that benchmark does: OpenCV `INTER_AREA` for RoboTwin, RoboDojo, RoboCasa GR-1 Tabletop,
-  RoboCasa365, LIBERO-Plus, and MetaWorld; PIL bilinear for LIBERO and LIBERO-Pro; StarVLA's resize-and-pad
+  RoboCasa365, LIBERO-Plus, MetaWorld, and SimplerEnv; PIL bilinear for LIBERO and LIBERO-Pro; StarVLA's resize-and-pad
   for CALVIN. When a benchmark sends temporal history stacks (such as RoboCasa365's 2-step `(2, H, W, 3)`
   images and `(2, D)` state vectors), the Policy selects the latest frame/state step. It then unnormalizes
   the predicted `(action_horizon, action_dim)` chunk with the training statistics, slices the leading
@@ -112,7 +117,18 @@ fetch it with `python starvla_base_assets.py <run-snapshot>`.
   prediction from the configured seed, the episode ID, and the observation step. Actual batch sizes
   depend on how many Workers share the replica and have requests queued.
   [CALVIN batching setup and evidence](../../packages/roboscope-kit/CALVIN_EVALUATION_PROTOCOL.md)
-- Neither Policy keeps per-episode state, so `reset` does nothing.
+- `starvla_simpler_policy.py` serves SimplerEnv's `widowx_visual_matching` suite. Its post-processing is a port
+  of StarVLA's SimplerEnv client at the demo's revision (`ModelClient.step` and `AdaptiveEnsembler`), with the
+  client's state kept per `episode_id`: the cosine-similarity ensembler over the predicted chunks (horizon 7,
+  `alpha=0.1`, in the chunks' `float32`; a horizon longer than the chunk stops the load), static XYZ
+  Euler-to-axis-angle conversion, gripper binarization (`2 * (open_gripper > 0.5) - 1`), and `(1, 8)` `float64`
+  actions (`[world_vector, rot_axangle, gripper, 0.0]`). Without `inference.unnorm_key` it uses `oxe_bridge`
+  and stops if the checkpoint lacks it. The port does not follow later changes to the upstream client; its
+  tests compare it with values recorded from upstream's `ModelClient`. It also ports upstream's Google Robot
+  steps (horizon 2, 10-step sticky relative gripper, reset on an instruction change), but the Google Robot
+  suites have not been evaluated.
+- `starvla_policy.py` and `starvla_libero_policy.py` keep no per-episode state, so `reset` does nothing;
+  `starvla_simpler_policy.py` initializes per-episode state in `reset` and releases it in `end_episode`.
 
 ## Run snapshot
 
@@ -221,3 +237,53 @@ Per RoboDojo's `summarize_result.py` Generalization protocol, `stack_bowls` pool
 randomized (`arx_x5_randomized`) layouts for the 50-episode figure; the per-split breakdown is `stack_bowls`
 (`arx_x5`): `28.00%` (`7/25`), mean score `33.40`, `33.3 min`, and `stack_bowls_random` (`arx_x5_randomized`):
 `0.00%` (`0/25`), mean score `0.00`, `41.2 min`.
+
+## SimplerEnv WidowX results
+
+[`StarVLA/Qwen3VL-GR00T-Bridge-RT-1`](https://huggingface.co/StarVLA/Qwen3VL-GR00T-Bridge-RT-1) (`8ddb811`) on the
+96 `widowx_visual_matching` episodes, three runs with the Kit and three with StarVLA's own evaluator
+([`simpler_env/run_native.sh`](simpler_env/run_native.sh): StarVLA `fcb0075`'s policy server and
+`start_simpler_env.py`, unmodified). Measured on 2026-11-30 at commit `dc1788b` of pull request #223
+(`roboscope-kit` 0.8.0b101); the rebase onto 0.9.0b1 changed only the command-line entry points, not the Policy
+files, the SimplerEnv worker, or `run_native.sh`. Both sides used one RTX 4090, the same checkpoint file, the
+SimplerEnv runtime of `benchmarks/simpler_env/build-runtime.sh`, and SimplerEnv's `rt1x_bridge.sh` step limits:
+60 steps for spoon, carrot, and stack, 120 for eggplant.
+
+| Task | Steps | Kit, 3 runs | StarVLA evaluator, 3 runs | Hugging Face logs at these limits, 4 runs |
+| --- | ---: | ---: | ---: | ---: |
+| `put_spoon_on_tablecloth` | 60 | 55/72 (76.4%) | 54/72 (75.0%) | 65/96 (67.7%) |
+| `put_carrot_on_plate` | 60 | 40/72 (55.6%) | 36/72 (50.0%) | 45/96 (46.9%) |
+| `stack_green_block_on_yellow_block` | 60 | 16/72 (22.2%) | 14/72 (19.4%) | 15/96 (15.6%) |
+| `put_eggplant_in_basket` | 120 | 67/72 (93.1%) | 70/72 (97.2%) | 96/96 (100.0%) |
+| **Total** | | **178/288 (61.8%)** | **174/288 (60.4%)** | **221/384 (57.6%)** |
+
+The runs scored 64, 55, and 59 episodes with the Kit and 61, 52, and 61 with StarVLA's evaluator (server and
+evaluator seeds 0, 1, and 2). The action head samples flow-matching noise, so outcomes change between runs: two
+Kit runs differ in 23 to 25 of the 96 episodes, two StarVLA runs in 21 to 23, and a Kit run and a StarVLA run in
+15 to 26. The runs show no difference between the Kit and StarVLA's evaluator beyond this variation; they do not
+establish equivalence. A Kit run took 7.2 minutes (`--concurrency 2 --replicas 1`) and a StarVLA run 12 minutes
+(one server, the four tasks in sequence); the times are not a throughput comparison.
+
+The last column reads the evaluation logs stored with the checkpoint
+(`checkpoints/steps_20000_pytorch_model_infer_*.log.run{1..4}`, dated 2025-10-16) at the step limits above.
+They come from StarVLA's `star_bridge.sh`, which stops every task at 120 steps (243/384, 63.3%, at 120 steps), and
+from the StarVLA client of that time (`e872a857`), which clips the normalized actions to [-1, 1]; `fcb0075` does
+not.
+
+To reproduce, evaluate the demo's run snapshot with the benchmark CLI and run StarVLA's evaluator on the
+checkpoint as downloaded from Hugging Face (the same file):
+
+```bash
+roboscope eval simpler_env widowx_visual_matching --concurrency 2 --replicas 1 \
+    --checkpoint-source /models/starvla-simpler \
+    --benchmark-manifest /sim/simpler-env/benchmark-manifest.json \
+    --policy-config /path/to/RoboScope-Kit/examples/starvla/simpler_env/roboscope-policy.json \
+    --output-dir /runs/starvla/widowx-kit
+STARVLA_ROOT=/path/to/starVLA STARVLA_PYTHON=/path/to/envs/starVLA/bin/python SIM_PYTHONPATH=/path/to/client-deps \
+    bash /path/to/RoboScope-Kit/examples/starvla/simpler_env/run_native.sh \
+    /models/Qwen3VL-GR00T-Bridge-RT-1/checkpoints/steps_20000_pytorch_model.pt /sim/simpler-env \
+    /runs/starvla/widowx-native
+```
+
+`run_native.sh` lists what StarVLA's evaluator needs: the base model's full weights in the StarVLA checkout, and
+`websockets` and `torch` for its client next to the SimplerEnv runtime.
