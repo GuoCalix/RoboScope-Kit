@@ -2,6 +2,12 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
+## 0.9.0b7 - 2026-11-30
+
+### Fixed
+
+- Keep `pkg_resources` available for SAPIEN in fresh RoboInF runtimes.
+
 ## 0.9.0b6 - 2026-11-30
 
 - `roboscope check` names the runtime directory it checked, which it often finds through the registry:
