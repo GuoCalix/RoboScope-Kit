@@ -8,6 +8,32 @@ from roboscope_kit import PolicyCapabilities, get_benchmark_spec, negotiate_poli
 from roboscope_kit.runtime.benchmarks.roboinf.factory import Adapter, Factory
 
 
+def test_worker_reuses_simulator_but_starts_distinct_policy_episodes(tmp_path):
+    import sys
+    from types import SimpleNamespace
+
+    from roboscope_kit.runtime.benchmarks.roboinf.rollout import run_case, simulator
+
+    fake = tmp_path / "sim.py"
+    fake.write_text(
+        "import sys, msgpack\nfrom multiprocessing.connection import Connection\n"
+        "with Connection(int(sys.argv[-1])) as ch:\n"
+        "    for i in range(2):\n"
+        "        assert msgpack.unpackb(ch.recv_bytes()) == ['--case', str(i)]\n"
+        "        ch.send_bytes(msgpack.packb(['reset', 'a task', 0]))\n"
+        "        assert ch.recv_bytes() == b'ok'\n"
+        "        ch.send_bytes(msgpack.packb(['done', i + 1]))\n"
+    )
+    opened, closed = [], []
+    client = SimpleNamespace(
+        reset=lambda episode: opened.append(episode.episode_id), end_episode=closed.append
+    )
+    with simulator((sys.executable, str(fake))) as channel:
+        for i in range(2):
+            assert run_case(client, channel, ["--case", str(i)], "task") == i + 1
+    assert len(set(opened)) == 2 and opened == closed
+
+
 @pytest.mark.parametrize(("benchmark", "override", "expected"), [
     ("roboinf", [], "fast"),
     ("roboinf", ["--eval-mode", "strict"], "strict"),

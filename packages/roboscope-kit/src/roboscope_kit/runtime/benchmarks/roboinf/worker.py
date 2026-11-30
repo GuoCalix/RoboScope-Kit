@@ -3,9 +3,7 @@
 import argparse
 import hashlib
 import json
-import os
 import time
-from contextlib import nullcontext
 from pathlib import Path
 
 from roboscope_kit.client import PolicyClient
@@ -56,43 +54,22 @@ def main():
     receipts = args.output / "receipts"
     receipts.mkdir(parents=True, exist_ok=True)
     command = (str(args.python), str(args.sim))
-    resident = "resident" in os.environ.get(
-        "ROBOSCOPE_ROBOINF_SIM_SETTINGS", "gripper,camera,resident"
-    ).split(",")
-    with (
-        PolicyClient(args.policy_socket) as client,
-        simulator(command) if resident else nullcontext() as persistent,
-    ):
+    with PolicyClient(args.policy_socket) as client, simulator(command) as channel:
 
         def evaluate(item):
             started = time.monotonic()
             cid, task = item.item_id, item.group_id
             output = predictions / f"{cid}.jsonl"
             receipt_path = receipts / f"{cid}.json"
-            with nullcontext(persistent) if resident else simulator(command) as channel:
-                steps = run_case(
-                    client,
-                    channel,
-                    [
-                        "--case",
-                        cid,
-                        "--domain",
-                        args.domain,
-                        "--action-spec",
-                        args.action_spec,
-                        "--data",
-                        str(args.data),
-                        "--robotwin",
-                        str(args.robotwin),
-                        "--method",
-                        args.method,
-                        "--output",
-                        str(output),
-                        "--shadow-receipt",
-                        str(receipt_path),
-                    ],
-                    task,
-                )
+            steps = run_case(
+                client, channel,
+                [
+                    "--case", cid, "--domain", args.domain, "--action-spec", args.action_spec,
+                    "--data", str(args.data), "--robotwin", str(args.robotwin), "--method", args.method,
+                    "--output", str(output), "--shadow-receipt", str(receipt_path),
+                ],
+                task,
+            )
             digest = hashlib.sha256(output.read_bytes()).hexdigest()
             decision = json.loads(receipt_path.read_bytes())
             check_receipt(decision, cid, args.domain, digest, task, steps)

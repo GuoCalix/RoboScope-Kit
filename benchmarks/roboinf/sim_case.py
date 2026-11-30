@@ -7,7 +7,6 @@ import argparse
 import gc
 import hashlib
 import json
-import os
 import socket
 import sys
 from contextlib import nullcontext
@@ -40,12 +39,7 @@ def main(argv=None, channel=None):
     factory = environment_factory(root)
     from joint_runtime import install
 
-    settings = tuple(
-        os.environ.get(
-            "ROBOSCOPE_ROBOINF_SIM_SETTINGS", "gripper,camera,resident"
-        ).split(",")
-    )
-    install(root, settings)
+    install(root)
     if args.self_test:
         env = factory(scenes[case["task"], case["scene_id"]], case, args.domain)
         try:

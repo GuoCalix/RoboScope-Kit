@@ -2,14 +2,75 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
-## 0.8.0b102 - 2026-11-29
+## 0.9.0b3 - 2026-11-30
 
 - Score RoboInF joint-action episodes in the rollout simulator and validate the prediction-bound
   receipt before queue completion. Evaluation no longer launches an independent replay.
-- Schedule the selected RoboInF cases by descending action budget. Add a shared GR00T example with
-  independent per-episode random streams and opt-in cross-episode model batching in fast mode.
+- Schedule selected cases by descending action budget, reuse the SAPIEN engine and renderer within
+  a worker, skip expert cuRobo warmup and unread front-camera rendering, and share one GR00T
+  model across workers with independent episode random streams. Inference stays at batch size one.
 - Default the shipped RoboInF manifest to fast mode; other manifests still default to strict.
   Retain standalone replay, with optional export of the reconstructed per-step checker evidence.
+
+## 0.9.0b2 - 2026-11-30
+
+- Narrow `examples/starvla/robodojo/demo.yaml` `suites` to `[arx_x5]` (matching the released checkpoint's
+  evaluated suite), remove `RoboCasa365` from the top-level README StarVLA table while keeping the
+  self-exported snapshot guide in `examples/starvla/README.md`, and add 50-layout RoboDojo evaluation
+  results and timings for `StarVLA/Qwen3vl4b-OFT-RoboDojo` in `examples/starvla/README.md`.
+- Add a StarVLA SimplerEnv Policy example (`examples/starvla/starvla_simpler_policy.py`), a WidowX Bridge demo
+  (`examples/starvla/simpler_env/demo.yaml`: `StarVLA/Qwen3VL-GR00T-Bridge-RT-1` on `widowx_visual_matching`) with
+  its process contract, and `simpler_env/run_native.sh`, which runs StarVLA's own evaluator on the same episodes
+  and step limits. The Policy ports StarVLA's SimplerEnv client with its state kept per episode: the adaptive
+  ensembler in the chunks' `float32`, static XYZ Euler-to-axis-angle conversion, and WidowX gripper
+  binarization. It stops at load when the suite's `unnorm_key` is missing or the ensembler horizon exceeds the
+  predicted chunk. Google Robot suites are not evaluated.
+- `examples/starvla/starvla_policy.py`: the batch prediction and the unnormalization move into
+  `_predict_normalized` and `_unnormalize`, which the SimplerEnv Policy reuses, so it also applies
+  `inference.action_noise_seed`.
+
+## 0.9.0b1 - 2026-11-30
+
+- Add the `roboscope` command (also `python -m roboscope_kit`) with `eval`, `check`, `build` and `merge`. It
+  only assembles arguments and calls the benchmark runtime and shard merge, which are unchanged. `python -m
+  roboscope_kit.runtime.benchmark` and `python -m roboscope_kit.runtime.benchmark.shard_merge` are deprecated:
+  they still work, print a deprecation notice on stderr, and will be removed in a later version. Every option
+  keeps its name; `--benchmark` and `--suite` become the positional `BENCHMARK SUITE`, and `--self-test` becomes
+  `roboscope check`:
+
+  | Module command | `roboscope` |
+  | --- | --- |
+  | `python -m roboscope_kit.runtime.benchmark --benchmark B --suite S ...` | `roboscope eval B S ...` |
+  | `python -m roboscope_kit.runtime.benchmark --benchmark B --self-test --benchmark-manifest M --output-dir D` | `roboscope check B M --output-dir D` |
+  | `python -m roboscope_kit.runtime.benchmark.shard_merge --benchmark B --suite S ...` | `roboscope merge B S ...` |
+  | `bash benchmarks/B/build-runtime.sh DIR` (from a clone) | `roboscope build B DIR` (CALVIN, LIBERO, LIBERO-Plus, LIBERO-Pro, RoboCasa GR-1 Tabletop, RoboTwin) |
+  | `roboscope_kit.runtime.benchmark.cli.main(argv)` | `roboscope_kit.cli.main(["eval", ...])` |
+
+  `roboscope` takes options by their full names only, and its `--policy` refuses a `.json` file, which the
+  module command reads as `--policy-config`.
+
+- `roboscope eval` defaults `--output-dir` to a new `./roboscope-runs/<benchmark>-<suite>-<time>` and
+  `--benchmark-manifest` to the runtime `roboscope build` registered, then `$ROBOSCOPE_HOME/<benchmark>`;
+  `--benchmark-manifest` also accepts the runtime directory. `--checkpoint-source` may be relative. The run
+  ends with one summary line, or one JSON line with `--json`, and exits 0 on success, 1 when the run fails or
+  the runtime refuses it, 2 when the command refuses its arguments, and 128 plus the signal number after
+  SIGTERM or SIGHUP.
+- `roboscope merge BENCHMARK SUITE --shard-dir DIR ...` takes the same positionals, suite check and runtime
+  lookup as `eval`, defaults `--output-dir` to `./roboscope-runs/<benchmark>-<suite>-merged-<time>`, and
+  exits 0 or 1.
+- `roboscope eval --policy FILE [--policy-python PY] [--policy-cwd DIR]` starts a Policy script without a
+  `roboscope-policy.json`. It writes the contract to `$XDG_CACHE_HOME/roboscope-kit/policy-configs/<sha256>.json`
+  in canonical form, so equal inputs reuse one file and one run-cache key, and passes it as `--policy-config`.
+  When the Policy's Python cannot import `roboscope_kit`, this installation's copy is put on its `PYTHONPATH`.
+  MetaWorld reads its cameras from `benchmark_config`, so it requires `--policy-config`.
+- The wheel and sdist ship `benchmarks/` (build scripts, manifests and pin files) under
+  `roboscope_kit/_benchmarks`. `roboscope build` runs the shipped script with `KIT_PYTHON` set to its own
+  Python, requires the install directory or `ROBOSCOPE_HOME`, refuses a first build on a disk with too little
+  free space, and records the install directory in `$XDG_CONFIG_HOME/roboscope-kit/runtimes.json`. For
+  every other benchmark it prints the command that builds it from a clone.
+- The 13 build scripts that end with a self-test run `"${KIT_PYTHON}" -m roboscope_kit check <benchmark> <install-dir>`.
+- `roboscope eval` reports a missing `nvidia-smi` before starting the runtime when `CUDA_VISIBLE_DEVICES` is
+  unset.
 
 ## 0.8.0b100 - 2026-11-29
 

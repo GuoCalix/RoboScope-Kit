@@ -52,8 +52,7 @@ case and scene tables, not demonstrations, predictions or judgments.
 export ROBOINF_ASSETS=/path/to/expanded/RoboTwin/assets
 RT=/absolute/path/to/new/runtime
 benchmarks/roboinf/build-runtime.sh "$RT"
-python -m roboscope_kit.runtime.benchmark --benchmark roboinf --self-test \
-  --benchmark-manifest "$RT/benchmark-manifest.json" --output-dir /path/to/new/check
+roboscope check roboinf "$RT" --output-dir /path/to/new/check
 ```
 
 Set `ROBOINF_EVALUATION_DIR` before building to reuse downloaded evaluation
@@ -76,7 +75,7 @@ Start a [joint-action policy](../../examples/roboinf/README.md) and set:
 
 ```sh
 export ROBOSCOPE_ROBOINF_METHOD=gr00t
-python -m roboscope_kit.runtime.benchmark --benchmark roboinf --suite test_random \
+roboscope eval roboinf test_random \
   --benchmark-manifest "$RT/benchmark-manifest.json" --checkpoint-source "$CKPT" \
   --policy-config "$POLICY_CONFIG" --output-dir "$OUT" \
   --quick-test
@@ -108,9 +107,11 @@ The scheduler dispatches the selected release cases by descending task action bu
 keeps release order within ties. This does not change quick-test membership, a task's action
 limit or macro scoring.
 
-The manifest defaults to `--eval-mode fast`, which permits policy batching. The example uses
-batch size 1. Use `--eval-mode strict` to compare with the published predictions. Both modes
-use the same live checker.
+Each worker keeps one simulator process and shares its SAPIEN engine and renderer across
+cases. Each case still gets a fresh scene, robot and cameras. The joint-action runner keeps
+MPLib TOPP and gripper interpolation, skips cuRobo warmup, and does not render the unread
+front camera. These changes do not shorten episodes. The manifest defaults to `--eval-mode fast`;
+the GR00T example serves one observation per forward in both fast and strict mode.
 
 To replay a saved prediction in a second simulator and keep the replay's per-step checker
 inputs, use a new audit directory:

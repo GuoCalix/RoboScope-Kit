@@ -24,7 +24,7 @@ profiling has found so far. After every profiling run, add its findings to the b
 ## Running
 
 ```bash
-python -m roboscope_kit.runtime.benchmark --benchmark robodojo --suite arx_x5 \
+roboscope eval robodojo arx_x5 \
   --checkpoint-source <ckpt> --benchmark-manifest <install-dir>/benchmark-manifest.json \
   --policy-config <policy.json> --output-dir <out> \
   --quick-test --profile
@@ -109,8 +109,10 @@ Each benchmark keeps its profiling findings in its own documentation, newest fir
 configuration, and Kit version:
 
 - [RoboInF](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/THROUGHPUT.md):
-  on an A100 at K=1/g=1, live scoring reduced the median scored Place Bottle worker from 176.24 s to 91.74 s.
-  The replay-based worker spent about half its time in the replay simulator. Wall-clock profile, not Nsight (2026-11-29, 0.8.0b102).
+  on one A100, the same 16 cases took 3596.54 s with replay, 2006.58 s with live scoring
+  and 477.43 s with four resident simulators sharing one GR00T model (medians of three;
+  2026-11-30, measured candidates `9e8a60f`/`6b624c3`/`fd0d35e`). Batch size two did not
+  improve throughput beyond the observed spread.
 - [robomimic](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/robomimic/README.md#profiling):
   repeated model compilation and Policy waits motivate the compiled-model cache and fixed-K/G comparison (2026-11-08).
   The [throughput notes](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/robomimic/THROUGHPUT.md) record matched repeats, per-step cache agreement and native throughput (2026-11-09).

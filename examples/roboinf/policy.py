@@ -11,13 +11,8 @@ from roboscope_kit import ActionChunk, Policy, PolicyCapabilities, run
 
 
 class RoboInFPolicy(Policy):
-    def __init__(self, model, client_config, method, chunk, max_batch_size=1):
+    def __init__(self, model, client_config, method, chunk):
         self.model, self.config, self.method, self.chunk = model, client_config, method, chunk
-        if max_batch_size < 1 or (
-            max_batch_size > 1 and (model != "gr00t" or method or not client_config.get("shared"))
-        ):
-            raise ValueError("Model batching requires a shared GR00T endpoint")
-        self.max_batch_size = max_batch_size
         self.sessions = {}
 
     def load(self, context):
@@ -45,8 +40,6 @@ class RoboInFPolicy(Policy):
             (*("images." + key for key in CAMERAS), "state.joints", "language.instruction"),
             {"roboinf": ("test", "test_random")},
             supported_action_chunk_sizes=(self.chunk,),
-            max_batch_size=self.max_batch_size,
-            coalesce_action_requests=self.max_batch_size > 1,
             action_representations={"roboinf": "roboinf." + JOINT.name},
         )
 
@@ -80,12 +73,6 @@ class RoboInFPolicy(Policy):
         session, observation = self._request(obs)
         return ActionChunk(session.predict(observation).checked(JOINT.name))
 
-    def act_batch(self, observations):
-        if len(observations) == 1 or self.max_batch_size == 1:
-            return super().act_batch(observations)
-        requests = [self._request(obs) for obs in observations]
-        return tuple(ActionChunk(chunk.checked(JOINT.name)) for chunk in self.native.predict_many(requests))
-
     def end_episode(self, episode_id):
         session, _ = self.sessions.pop(episode_id)
         if session is not self.native:
@@ -104,7 +91,6 @@ if __name__ == "__main__":
     group.add_argument("--method", type=Path, help="Original trusted local benchmarking method manifest")
     group.add_argument("--client-config", type=Path, help="Upstream model server client configuration JSON")
     parser.add_argument("--chunk", type=int, help="Exact prediction horizon for the selected checkpoint")
-    parser.add_argument("--max-batch-size", type=int, default=1, help="GR00T shared endpoint batch limit")
     args = parser.parse_args()
     horizons = {
         "pi_05": 50,
@@ -115,6 +101,5 @@ if __name__ == "__main__":
     run(
         RoboInFPolicy(
             args.model, config, args.method, horizons[args.model] if args.chunk is None else args.chunk,
-            args.max_batch_size,
         )
     )

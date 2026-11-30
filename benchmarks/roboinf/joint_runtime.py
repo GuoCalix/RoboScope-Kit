@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 @lru_cache(maxsize=1)
-def install(root, settings):
+def install(root):
     from robotwin_runtime import (
         _SharedSapien,
         install_gripper_only_planner,
@@ -19,25 +19,19 @@ def install(root, settings):
     sys.path.insert(0, str(root))
     try:
         os.chdir(root)
-        if "gripper" in settings:
-            install_gripper_only_planner()
-        if "camera" in settings:
-            install_skip_unread_static_cameras()
-        if "resident" in settings:
-            from envs._base_task import Base_Task
+        from envs._base_task import Base_Task
 
-            native = Base_Task.setup_scene
+        install_gripper_only_planner()
+        install_skip_unread_static_cameras()
+        native = Base_Task.setup_scene
 
-            def first_scene(self, **kwargs):
-                # Keep the native order of first engine/renderer construction.
-                native(self, **kwargs)
-                _SharedSapien.engine, _SharedSapien.renderer = (
-                    self.engine,
-                    self.renderer,
-                )
-                install_shared_engine()
+        def first_scene(self, **kwargs):
+            # Keep the native order of first engine/renderer construction.
+            native(self, **kwargs)
+            _SharedSapien.engine, _SharedSapien.renderer = self.engine, self.renderer
+            install_shared_engine()
 
-            Base_Task.setup_scene = first_scene
+        Base_Task.setup_scene = first_scene
     finally:
         sys.path.remove(str(root))
         os.chdir(previous)
