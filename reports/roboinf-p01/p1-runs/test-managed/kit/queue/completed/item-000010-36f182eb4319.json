@@ -1,0 +1,28 @@
+{
+  "item_id": "7c4dc1cb34e6cd6e792c58c8",
+  "group_id": "shake_bottle",
+  "worker_id": 2,
+  "records": [
+    {
+      "record_id": "7c4dc1cb34e6cd6e792c58c8",
+      "success": true,
+      "steps": 700,
+      "elapsed_s": 122.58581282617524,
+      "metadata": {
+        "task": "shake_bottle",
+        "case_id": "7c4dc1cb34e6cd6e792c58c8",
+        "domain": "test",
+        "task_success": true,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "f784719eca030dfb65cf30ac7eef7a1ab48117cd6fe4edf5872b11fd35a5cf20",
+        "action_count": 700,
+        "physics_steps": 53728,
+        "samples": 53729,
+        "passive_steps": 250,
+        "prediction_sha256": "765bd2eb7a9bc14363ac8b2f0190bda4ab5ac0bff62c61fbc3073db7c5560092"
+      }
+    }
+  ],
+  "metadata": {}
+}

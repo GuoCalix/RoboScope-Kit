@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "cwd": "$OUT",
+  "command": [
+    "/usr/bin/env",
+    "PYTHONPATH=$KIT/packages/roboscope-kit/src:$RT/RoboInF:$ISAAC",
+    "$MODEL_PY",
+    "$KIT/examples/roboinf/policy.py",
+    "gr00t"
+  ]
+}

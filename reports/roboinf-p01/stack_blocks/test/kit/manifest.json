@@ -1,0 +1,53 @@
+{
+  "sdk_version": 1,
+  "benchmark": {
+    "adapter": "Adapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "protocol": "roboinf-test-v1",
+    "formal": false
+  },
+  "policy_io": {
+    "benchmark": "roboinf",
+    "action_representation": "roboinf.joint14_absolute",
+    "action_representation_source": "policy",
+    "observation_stride": 1,
+    "observation_stride_source": "safe_default",
+    "step_observation_updates": false,
+    "eval_mode": "strict",
+    "active_fast_optimizations": [],
+    "image_sizes": {},
+    "canonical_observations": true
+  },
+  "items": [
+    {
+      "ordinal": 0,
+      "item_id": "0a528a5686be466948989a74",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 1,
+      "item_id": "b9de929723b4e4b182c48cb1",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 2,
+      "item_id": "d04d88bea35e5cdb77439944",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 3,
+      "item_id": "e1496842a4ede3dbc8881d0a",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    }
+  ],
+  "total_records": 4
+}

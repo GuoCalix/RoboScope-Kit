@@ -1,0 +1,31 @@
+{
+  "head": "843909da654c6d9d19c2c085deddf1980885c96b",
+  "domain": "test",
+  "arm": "managed",
+  "cli": [
+    "$MODEL_PY",
+    "-u",
+    "$REPORT/select_four_rounds.py",
+    "$REPORT/review-sample-v1.json",
+    "--benchmark",
+    "roboinf",
+    "--suite",
+    "test",
+    "--checkpoint-source",
+    "$CKPT",
+    "--benchmark-manifest",
+    "$RT/benchmark-manifest.json",
+    "--policy-config",
+    "$OUT/policy.json",
+    "--output-dir",
+    "$OUT/kit",
+    "--concurrency",
+    "4",
+    "--replicas",
+    "1",
+    "--run-cache",
+    "off"
+  ],
+  "endpoint": [],
+  "started_at_unix": 1796036054.0505657
+}

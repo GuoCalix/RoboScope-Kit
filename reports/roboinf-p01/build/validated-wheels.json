@@ -1,0 +1,7 @@
+{
+  "mplib-0.2.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "87cd73ce6974bbb4035ddf941b4d05b3eafb071faf217c860f262be65581cbb4",
+  "open3d-0.18.0-cp310-cp310-manylinux_2_27_x86_64.whl": "f649d5d58090f73a337895fb0022c7b05c00f47f704b5722b103cceba04cc870",
+  "opencv_python-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "9ace140fc6d647fbe1c692bcb2abce768973491222c067c131d80957c595b71f",
+  "sapien-3.0.0b1-cp310-cp310-manylinux2014_x86_64.whl": "9763215d52374e48db16d8c2e89fb385a5625690c0c88cf2c636c1abe99aef6c",
+  "torch-2.4.1-cp310-cp310-manylinux1_x86_64.whl": "362f82e23a4cd46341daabb76fba08f04cd646df9bfaf5da50af97cb60ca4971"
+}

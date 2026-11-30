@@ -1,0 +1,249 @@
+{
+  "sdk_version": 1,
+  "benchmark": {
+    "adapter": "Adapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "protocol": "roboinf-test-v1",
+    "formal": false
+  },
+  "policy_io": {
+    "benchmark": "roboinf",
+    "action_representation": "roboinf.joint14_absolute",
+    "action_representation_source": "policy",
+    "observation_stride": 1,
+    "observation_stride_source": "safe_default",
+    "step_observation_updates": false,
+    "eval_mode": "strict",
+    "active_fast_optimizations": [],
+    "image_sizes": {},
+    "canonical_observations": true
+  },
+  "items": [
+    {
+      "ordinal": 0,
+      "item_id": "0a528a5686be466948989a74",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 1,
+      "item_id": "b9de929723b4e4b182c48cb1",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 2,
+      "item_id": "d04d88bea35e5cdb77439944",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 3,
+      "item_id": "e1496842a4ede3dbc8881d0a",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 4,
+      "item_id": "296936626eb078de644cd84e",
+      "group_id": "shake_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 5,
+      "item_id": "35d82a68b3fee1b98bb7e34d",
+      "group_id": "open_laptop",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 6,
+      "item_id": "4ae8cb77cb9e02035a0df602",
+      "group_id": "open_laptop",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 7,
+      "item_id": "4d773eda9de5fd0c5867b4af",
+      "group_id": "open_laptop",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 8,
+      "item_id": "5530707b56dd4e7e05c6ed88",
+      "group_id": "shake_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 9,
+      "item_id": "696f21ec6a530af95fbcfee6",
+      "group_id": "shake_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 10,
+      "item_id": "7c4dc1cb34e6cd6e792c58c8",
+      "group_id": "shake_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 11,
+      "item_id": "ed42488ccc734089c1db4e8d",
+      "group_id": "open_laptop",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 12,
+      "item_id": "069b9015634d8bb485be4f74",
+      "group_id": "press_buttons",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 13,
+      "item_id": "5b59b80996645fc85d9d284c",
+      "group_id": "press_buttons",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 14,
+      "item_id": "ce853581e714c6d5dd124c1a",
+      "group_id": "press_buttons",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 15,
+      "item_id": "d0bb1c22b1e9b017093ac7ad",
+      "group_id": "press_buttons",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 16,
+      "item_id": "0a1a1d0635b310c49349c860",
+      "group_id": "place_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 17,
+      "item_id": "14715ba4283573e2a3c4455d",
+      "group_id": "turn_switch",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 18,
+      "item_id": "1fbd830f6aa3fb0f4f22108b",
+      "group_id": "turn_switch",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 19,
+      "item_id": "226e131e4b5f767178aaf913",
+      "group_id": "turn_switch",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 20,
+      "item_id": "442513135eb12ff5e7cef319",
+      "group_id": "place_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 21,
+      "item_id": "660f2ab5fcc8d5c1d8116125",
+      "group_id": "place_fan",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 22,
+      "item_id": "72db3a415e3e752f3f5043a0",
+      "group_id": "place_via_divider",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 23,
+      "item_id": "7c1da3be698a68d18779ebd4",
+      "group_id": "place_fan",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 24,
+      "item_id": "877de6dbcbcf4dc0088a4a35",
+      "group_id": "place_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 25,
+      "item_id": "c159ac8b8e286f65a8972d39",
+      "group_id": "turn_switch",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 26,
+      "item_id": "c4d4103d86d5e6776c44d14a",
+      "group_id": "place_fan",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 27,
+      "item_id": "cf42518df0db5e844b24977f",
+      "group_id": "place_via_divider",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 28,
+      "item_id": "e7aa9d7f1ec2b33735c84006",
+      "group_id": "place_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 29,
+      "item_id": "ef9c936ecf18c892a5f75240",
+      "group_id": "place_fan",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 30,
+      "item_id": "f74a1e793ad20f3faa6e0726",
+      "group_id": "place_via_divider",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 31,
+      "item_id": "fc75a98682ce62892779b804",
+      "group_id": "place_via_divider",
+      "payload": {},
+      "expected_results": 1
+    }
+  ],
+  "total_records": 32
+}
