@@ -2,7 +2,7 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
-## 0.9.0b4 - 2026-11-30
+## 0.10.0b4 - 2026-11-30
 
 - Load the RoboInF GR00T checkpoint in the Kit-managed Policy replica by default, with one
   observation per forward and per-episode random streams. External clients remain explicit.
@@ -10,6 +10,101 @@ Platform-only release notes from earlier versions are omitted; other changes rel
   `policy_name` capability instead of requiring a benchmark environment variable.
 - Configure RoboInF autotune defaults (`autotune_candidate_timeout_s`, `autotune_total_budget_s`,
   and `autotune_replica_memory_backoff`) and size autotune probes using `probe_items_per_worker`.
+
+## 0.10.0b3 - 2026-11-30
+
+- Consolidate all local RoboScope Kit files under `~/.roboscope` (or `$ROBOSCOPE_HOME` when set), with
+  separate top-level subdirectories so benchmark names cannot collide with Kit metadata:
+  - Built benchmark runtimes move to `~/.roboscope/benchmarks/<benchmark>`.
+  - The runtime registry moves from `$XDG_CONFIG_HOME/roboscope-kit/runtimes.json` to
+    `~/.roboscope/runtimes.json`.
+  - `policy-configs/` and `run-cache/` move from `$XDG_CACHE_HOME/roboscope-kit/` to `~/.roboscope/cache/`
+    (`ROBOSCOPE_RUN_CACHE_DIR` still overrides the run cache).
+
+## 0.10.0b2 - 2026-11-30
+
+- `roboscope build <benchmark>` builds into `~/.roboscope/<benchmark>` when no install directory is given and
+  `ROBOSCOPE_HOME` is unset, for every benchmark and not only `toy`, and `roboscope eval` and `roboscope check`
+  look there. Before this change the other benchmarks required one of the two.
+- When the disk has too little free space, the refusal names both ways to build on another disk. When the build
+  script fails, the message says that the same command continues from the finished steps, and how to move a
+  partly built directory to a larger disk without downloading again (move it and link it back).
+- `roboscope build roboinf <install-dir>` builds the RoboInF runtime from the script shipped in the package and
+  registers it, so `roboscope check roboinf` and `roboscope eval roboinf` find it without `--runtime`.
+- The RoboInF build script downloads the RoboTwin assets itself, at the revision and digests the RoboTwin runtime
+  pins, and expands their planner configurations. `ROBOINF_ASSETS` is now optional and links an existing assets
+  directory instead of downloading. Re-running the build on an existing directory keeps every finished step
+  and resumes an interrupted archive download.
+- When a RoboTwin runtime is registered, the RoboInF build takes the assets from it instead of downloading
+  them: `roboscope build` passes each registered runtime to the build script as
+  `ROBOSCOPE_RUNTIME_<BENCHMARK>`, and the script copies the three asset directories with hard links.
+- The RoboInF build checks its tools before it starts (Python 3.10, `git`, `curl`, `unzip`, a CUDA compiler),
+  checks that linked assets have expanded planner configurations, shows download progress on a terminal, and
+  ends with the self-test.
+- Pin `setuptools==80.9.0` in the RoboInF simulator environment. SAPIEN 3.0.0b1 imports `pkg_resources`, which
+  the previously pinned 84.0.0 no longer ships, so the built runtime failed its self-test at `import sapien`.
+
+## 0.10.0b1 - 2026-11-30
+
+- `roboscope eval --policy` takes the command that starts the Policy, as typed in a terminal, and is the only
+  Policy option: `--policy-config`, `--policy-python` and `--policy-cwd` are removed. A script alone runs with
+  the Python that runs `roboscope`; a quoted command may name another Python, arguments and environment
+  variables. The Policy starts in the current directory, which for a script was the script's directory before.
+  When the Policy's Python cannot import `roboscope_kit`, this installation's copy is put on its `PYTHONPATH`,
+  also in front of a `PYTHONPATH` the command sets.
+
+  | `roboscope-policy.json` | `--policy` |
+  | --- | --- |
+  | `"command": ["/usr/bin/env", "A=1", "/env/bin/python", "/p/policy.py", "--x"]` | `"A=1 /env/bin/python /p/policy.py --x"` |
+  | `"cwd": "/p"` | run `roboscope eval` in `/p` |
+  | `"benchmark_config": {"metaworld": {...}}` | `{"metaworld": {...}}` in `benchmark-config.json` beside the Policy script |
+
+- `roboscope eval --checkpoint-source` is now `--checkpoint`, and `--benchmark-manifest` of `roboscope eval` and
+  `roboscope merge` is now `--runtime`. Both take what they took. The deprecated module commands keep the old names.
+  An option of an earlier version is refused with what replaces it.
+- MetaWorld accepts `--policy`. Cameras other than its default are read from `benchmark-config.json` beside the
+  Policy script, which holds what `benchmark_config` held.
+- The examples' `roboscope-policy.json` files are removed. The deprecated
+  `python -m roboscope_kit.runtime.benchmark` still reads such a file from `--policy-config`.
+
+## 0.9.0b9 - 2026-11-30
+
+- `roboscope build toy` needs no install directory: it installs into `$ROBOSCOPE_HOME/toy`, else
+  `~/.roboscope/toy`.
+- The package README has the first robomimic run of the quick start, and the robomimic example starts its
+  Policy with `--policy` and `--policy-python` in place of an edited `roboscope-policy.json`.
+
+## 0.9.0b8 - 2026-11-30
+
+- The build scripts that run on uv 0.11.14 (robomimic, RLBench, SimplerEnv, MetaWorld, RoboCasa365 and
+  ManiSkill) name the uv they found and the command that installs the required one, when the versions differ.
+- The quick start walks through a first benchmark run from a clone: build the robomimic runtime, download its
+  model zoo, and evaluate with the example Policy through `--policy` and `--policy-python`.
+
+## 0.9.0b7 - 2026-11-30
+
+- A failed `roboscope eval` or `roboscope check` prints one line that names the cause. The traceback, which
+  used to fill the terminal, is in the `traceback` field of the last record of `<output-dir>/errors.jsonl`.
+
+## 0.9.0b6 - 2026-11-30
+
+- `roboscope check` names the runtime directory it checked, which it often finds through the registry:
+  `roboscope check toy: runtime /work/runtimes/toy passed; report in ...`.
+
+## 0.9.0b5 - 2026-11-30
+
+- Add the built-in `toy` benchmark with the suite `reach`: a 2-D reaching task simulated in NumPy that ships
+  in the package. `roboscope build toy <install-dir>` writes its manifest, a reference checkpoint and an
+  example Policy into the directory and registers it; `roboscope check toy` replays every episode; and
+  `roboscope eval toy reach --policy <install-dir>/reach_policy.py` runs right after the install, with no GPU,
+  on Linux and macOS. `--checkpoint-source` defaults to the reference checkpoint, and `eval` and `check` also
+  run without a build. The quick start uses these three commands.
+- A benchmark manifest can set `requires_gpu` to false, which lets the benchmark run on a host without a
+  visible GPU (the Policy process then starts with `CUDA_VISIBLE_DEVICES` empty), and `concurrency` with
+  `replicas`, which replace the K/g search when the command gives neither. Benchmarks other than `toy` set
+  neither and run as before.
+- The failure line of `roboscope eval` names the error. After a Policy fails, the requests it refuses name
+  that first failure.
 
 ## 0.9.0b3 - 2026-11-30
 

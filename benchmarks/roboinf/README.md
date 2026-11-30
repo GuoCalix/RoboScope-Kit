@@ -43,21 +43,32 @@ with the table; actions were not byte-identical across the two machines.
 
 ## Build and self-test
 
-Use Linux x86_64, Python 3.10 (`PYTHON310` can select it), a C++ toolchain, a
-CUDA compiler compatible with PyTorch 2.4.1, and an NVIDIA Vulkan driver.
-Obtain the separately licensed RoboTwin assets, including the expanded planner
-configurations. The builder makes an isolated environment from the
+Use Linux x86_64, Python 3.10 (`PYTHON310` can select it), `git`, `curl`, `unzip`, a C++
+toolchain, a CUDA compiler compatible with PyTorch 2.4.1, and an NVIDIA Vulkan driver.
+The builder checks these first. It then makes an isolated environment from the
 [direct requirements](requirements-sim.txt) and [version constraints](constraints-sim.txt),
 fetches the pinned CuRobo and RoboInF commits, verifies the bundled RoboTwin
-files, and installs the public joint-action judge. It needs only the public
-case and scene tables, not demonstrations, predictions or judgments.
+files, provides the separately licensed RoboTwin assets (about 15 GB) at a
+pinned revision, expands their planner configurations, installs the public
+joint-action judge, and runs the self-test. It needs only the public case and
+scene tables, not demonstrations, predictions or judgments.
 
 ```sh
-export ROBOINF_ASSETS=/path/to/expanded/RoboTwin/assets
-RT=/absolute/path/to/new/runtime
-benchmarks/roboinf/build-runtime.sh "$RT"
-roboscope check roboinf "$RT" --output-dir /path/to/new/check
+roboscope build roboinf
 ```
+
+The examples below call the install directory `$RT`. The assets are the archives
+the Kit's RoboTwin runtime pins, and come from the first of:
+
+- `ROBOINF_ASSETS`, a RoboTwin assets directory already on the machine, which is
+  linked. It must hold `background_texture/`, `embodiments/` with expanded
+  planner configurations, and `objects/`.
+- A RoboTwin runtime built with `roboscope build robotwin`. Its assets are copied
+  with hard links, which takes no extra space on the same file system, so either
+  runtime can be removed later.
+- A download.
+
+`roboscope check roboinf` repeats the self-test at any time.
 
 Set `ROBOINF_EVALUATION_DIR` before building to reuse downloaded evaluation
 tables; the same release hashes are verified. On headless NVIDIA hosts where
@@ -75,18 +86,18 @@ export VK_ICD_FILENAMES="$RT/nvidia_egl_icd.json"
 
 ## Run and score
 
-Prepare a [joint-action Policy configuration](../../examples/roboinf/README.md):
+Prepare a [joint-action Policy command](../../examples/roboinf/README.md):
 
 ```sh
 roboscope eval roboinf test_random \
-  --benchmark-manifest "$RT/benchmark-manifest.json" --checkpoint-source "$CKPT" \
-  --policy-config "$POLICY_CONFIG" --output-dir "$OUT" \
+  --runtime "$RT" --checkpoint "$CKPT" \
+  --policy "$POLICY" --output-dir "$OUT" \
   --quick-test
 ```
 
 Replace `--quick-test` with `--concurrency 1 --replicas 1` for the full suite
 with one stateful endpoint, or with `--concurrency 4 --replicas 1` for managed
-GR00T. Kit loads the `--checkpoint-source` weights in each managed GR00T replica.
+GR00T. Kit loads the `--checkpoint` weights in each managed GR00T replica.
 Use a new output directory for each
 domain. The policy receives three RGB views, measured joint/gripper state and
 the instruction. Each episode uses seed 0, at most 20 executed actions per
