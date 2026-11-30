@@ -4,8 +4,14 @@ Platform-only release notes from earlier versions are omitted; other changes rel
 
 ## 0.10.0b2 - 2026-11-30
 
+- `roboscope build <benchmark>` builds into `~/.roboscope/<benchmark>` when no install directory is given and
+  `ROBOSCOPE_HOME` is unset, for every benchmark and not only `toy`, and `roboscope eval` and `roboscope check`
+  look there. Before this change the other benchmarks required one of the two.
+- When the disk has too little free space, the refusal names both ways to build on another disk. When the build
+  script fails, the message says that the same command continues from the finished steps, and how to move a
+  partly built directory to a larger disk without downloading again (move it and link it back).
 - `roboscope build roboinf <install-dir>` builds the RoboInF runtime from the script shipped in the package and
-  registers it, so `roboscope check roboinf` and `roboscope eval roboinf` find it without `--benchmark-manifest`.
+  registers it, so `roboscope check roboinf` and `roboscope eval roboinf` find it without `--runtime`.
 - The RoboInF build script downloads the RoboTwin assets itself, at the revision and digests the RoboTwin runtime
   pins, and expands their planner configurations. `ROBOINF_ASSETS` is now optional and links an existing assets
   directory instead of downloading. Re-running the build on an existing directory keeps every finished step
