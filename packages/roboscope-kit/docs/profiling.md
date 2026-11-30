@@ -108,12 +108,9 @@ these timers do not establish verified Nsight hardware coverage.
 Each benchmark keeps its profiling findings in its own documentation, newest first, with the date, machine,
 configuration, and Kit version:
 
-- [RoboInF live scoring and shared GR00T](../../../benchmarks/roboinf/performance/README.md):
-  on an A100, the scored Place Bottle worker median fell from 176.24 s to 91.74 s. Ten eight-task
-  groups using four workers and one model achieved 57.7 episodes/GPU-hour (2026-11-29, 0.8.0b102).
-- [RoboInF original worker](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/THROUGHPUT.md):
-  one scored GR00T `test_random` Place Bottle episode at K=1/g=1 spent about half its time in replay;
-  both simulator processes constructed the scene and warmed CuRobo. Wall-clock profile, not Nsight (2026-11-29).
+- [RoboInF](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/roboinf/THROUGHPUT.md):
+  on an A100 at K=1/g=1, live scoring reduced the median scored Place Bottle worker from 176.24 s to 91.74 s.
+  The replay-based worker spent about half its time in the replay simulator. Wall-clock profile, not Nsight (2026-11-29, 0.8.0b102).
 - [robomimic](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/robomimic/README.md#profiling):
   repeated model compilation and Policy waits motivate the compiled-model cache and fixed-K/G comparison (2026-11-08).
   The [throughput notes](https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/benchmarks/robomimic/THROUGHPUT.md) record matched repeats, per-step cache agreement and native throughput (2026-11-09).

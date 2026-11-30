@@ -97,39 +97,31 @@ For full judgment exports, `compare_clear.py --cases test-cases.jsonl
 --baseline native.jsonl --candidate kit.jsonl [--domain test_random]` requires
 each expected case exactly once and zero paired TR/JR disagreements.
 
-## Profiling
+## Scoring and throughput
 
-The [scored-episode profile](THROUGHPUT.md) separates GR00T inference, SAPIEN
-initialization, camera observations, action execution and the public replay
-for one frozen Place Bottle case. It is a latency baseline, not a full-suite
-throughput result.
+The worker scores each rollout in its own simulator. The public checker samples from reset
+through the passive tail and writes `receipts/<case_id>.json`. The worker checks the case,
+domain, task, action count and prediction hash before accepting a score, and an absent or
+invalid receipt fails the episode. No checker state goes to the policy.
 
-The worker now scores each rollout in its own simulator. The checker samples
-from reset through the passive tail and writes `receipts/<case_id>.json`.
-The worker checks the case, domain, task, action count and prediction hash
-before accepting a score. An absent or invalid receipt fails the episode.
-No replay executable or judge environment variable is needed, and no checker
-state goes to the policy. Independent replay remains available as a standalone
-tool for auditing saved predictions. The [paired comparisons](SHADOW.md) support
-using the live checker without rerunning physics for every score. Use a new runtime
-from this branch; old runtime manifests need not have the new mode default.
+The scheduler dispatches the selected release cases by descending task action budget and
+keeps release order within ties. This does not change quick-test membership, a task's action
+limit or macro scoring.
 
-The shipped RoboInF manifest defaults to `--eval-mode fast`. This permits,
-but does not force, policy batching; the example still defaults to batch width
-one. Use `--eval-mode strict` for comparison to the published singleton
-predictions. Both modes use the same live checker. To independently replay a
-prediction and retain **the replay's** per-step checker inputs:
+The manifest defaults to `--eval-mode fast`, which permits policy batching. The example uses
+batch width one. Use `--eval-mode strict` to compare with the published predictions. Both modes
+use the same live checker.
+
+To replay a saved prediction in a second simulator and keep the replay's per-step checker
+inputs, use a new audit directory:
 
 ```sh
 "$RT/replay-judge.sh" "$OUT/predictions/$CASE.jsonl" --evidence "$AUDIT/evidence.json" > "$AUDIT/receipt.json"
 PYTHONPATH="$RT/RoboInF" "$RT/sim-env/bin/python" -m roboinf_benchmark.checker "$AUDIT/evidence.json" --judgment
 ```
 
-Use a new audit directory. Omit `--evidence` for a receipt only. Replay does not
-query the policy or overwrite the original rollout receipt.
+Omit `--evidence` for a receipt only. Replay does not query the policy or overwrite the rollout
+receipt.
 
-The scheduler selects the same release cases as before, then dispatches them
-by descending task action budget, preserving release order within ties. This
-does not change quick-test membership, a task's action limit, or macro scoring.
-
-See the [four optimizations, measured gains and reproduction commands](performance/README.md).
+[THROUGHPUT.md](THROUGHPUT.md) gives the measured latency, the time split and the agreement with
+the replay judge.
