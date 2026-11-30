@@ -1,0 +1,81 @@
+{
+  "sdk_version": 1,
+  "benchmark": {
+    "adapter": "Adapter",
+    "benchmark": "roboinf",
+    "suite": "test_random",
+    "protocol": "roboinf-test-v1",
+    "formal": false
+  },
+  "policy_io": {
+    "benchmark": "roboinf",
+    "action_representation": "roboinf.joint14_absolute",
+    "action_representation_source": "policy",
+    "observation_stride": 1,
+    "observation_stride_source": "safe_default",
+    "step_observation_updates": false,
+    "eval_mode": "strict",
+    "active_fast_optimizations": [],
+    "image_sizes": {},
+    "canonical_observations": true
+  },
+  "items": [
+    {
+      "ordinal": 0,
+      "item_id": "0a528a5686be466948989a74",
+      "group_id": "stack_blocks",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 1,
+      "item_id": "296936626eb078de644cd84e",
+      "group_id": "shake_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 2,
+      "item_id": "4ae8cb77cb9e02035a0df602",
+      "group_id": "open_laptop",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 3,
+      "item_id": "d0bb1c22b1e9b017093ac7ad",
+      "group_id": "press_buttons",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 4,
+      "item_id": "14715ba4283573e2a3c4455d",
+      "group_id": "turn_switch",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 5,
+      "item_id": "442513135eb12ff5e7cef319",
+      "group_id": "place_bottle",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 6,
+      "item_id": "7c1da3be698a68d18779ebd4",
+      "group_id": "place_fan",
+      "payload": {},
+      "expected_results": 1
+    },
+    {
+      "ordinal": 7,
+      "item_id": "fc75a98682ce62892779b804",
+      "group_id": "place_via_divider",
+      "payload": {},
+      "expected_results": 1
+    }
+  ],
+  "total_records": 8
+}

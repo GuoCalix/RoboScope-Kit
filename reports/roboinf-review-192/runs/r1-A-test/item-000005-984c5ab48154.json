@@ -1,0 +1,22 @@
+{
+  "item_id": "7c1da3be698a68d18779ebd4",
+  "group_id": "place_fan",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "7c1da3be698a68d18779ebd4",
+      "success": false,
+      "steps": 400,
+      "elapsed_s": 192.6482492890209,
+      "metadata": {
+        "task": "place_fan",
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "domain": "test",
+        "task_success": false,
+        "instruction_success": false,
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf"
+      }
+    }
+  ],
+  "metadata": {}
+}

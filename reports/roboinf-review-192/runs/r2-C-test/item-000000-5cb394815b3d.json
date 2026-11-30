@@ -1,0 +1,28 @@
+{
+  "item_id": "0a528a5686be466948989a74",
+  "group_id": "stack_blocks",
+  "worker_id": 2,
+  "records": [
+    {
+      "record_id": "0a528a5686be466948989a74",
+      "success": false,
+      "steps": 1000,
+      "elapsed_s": 191.29135988792405,
+      "metadata": {
+        "task": "stack_blocks",
+        "case_id": "0a528a5686be466948989a74",
+        "domain": "test",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "6af71393517480328406cd4405214dac2390908861bfbedefcdf80f7a8c637aa",
+        "action_count": 1000,
+        "physics_steps": 84427,
+        "samples": 84428,
+        "passive_steps": 250,
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15"
+      }
+    }
+  ],
+  "metadata": {}
+}

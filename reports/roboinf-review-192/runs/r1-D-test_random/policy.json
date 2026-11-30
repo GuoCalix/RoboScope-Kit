@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "cwd": "$EXPERIMENT/runs/r1-D-test_random/001",
+  "command": [
+    "/usr/bin/env",
+    "PYTHONPATH=$KIT/packages/roboscope-kit/src:$KIT_METADATA:$ROBOINF:$ISAAC_SHARED",
+    "$MODEL_PY",
+    "$KIT/examples/roboinf/policy.py",
+    "gr00t",
+    "--client-config",
+    "$EXPERIMENT/runs/r1-D-test_random/001/client.json",
+    "--max-batch-size",
+    "2"
+  ]
+}

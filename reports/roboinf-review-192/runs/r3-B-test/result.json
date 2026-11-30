@@ -1,0 +1,250 @@
+{
+  "sdk_version": 1,
+  "runtime": {
+    "output_dir": "$EXPERIMENT/runs/r3-B-test/001/kit",
+    "gpu_devices": [
+      "0"
+    ],
+    "replicas": 1,
+    "concurrency": 1,
+    "base_port": 16694,
+    "ready_timeout_s": 300.0,
+    "poll_interval_s": 0.2,
+    "probe_limits": null,
+    "shard_index": null,
+    "shard_count": null,
+    "shard_episodes": 500,
+    "shard_build": null,
+    "profile": false,
+    "task_seconds": null,
+    "host_memory_bytes": null
+  },
+  "phase_timings": {
+    "policy_load_s": 7.852724052965641,
+    "runtime_prepare_s": 0.4024643232114613,
+    "evaluation_s": 970.5597258801572
+  },
+  "item_timeline": {
+    "completion_s": {
+      "0a528a5686be466948989a74": 158.32037728605792,
+      "14715ba4283573e2a3c4455d": 269.8198589142412,
+      "296936626eb078de644cd84e": 406.00563445920125,
+      "442513135eb12ff5e7cef319": 498.6926675350405,
+      "4ae8cb77cb9e02035a0df602": 641.5956341563724,
+      "7c1da3be698a68d18779ebd4": 743.2838406320661,
+      "d0bb1c22b1e9b017093ac7ad": 880.5728525500745,
+      "fc75a98682ce62892779b804": 970.558909942396
+    },
+    "worker_id": {
+      "0a528a5686be466948989a74": 0,
+      "14715ba4283573e2a3c4455d": 0,
+      "296936626eb078de644cd84e": 0,
+      "442513135eb12ff5e7cef319": 0,
+      "4ae8cb77cb9e02035a0df602": 0,
+      "7c1da3be698a68d18779ebd4": 0,
+      "d0bb1c22b1e9b017093ac7ad": 0,
+      "fc75a98682ce62892779b804": 0
+    }
+  },
+  "record_success": {
+    "0a528a5686be466948989a74": false,
+    "14715ba4283573e2a3c4455d": true,
+    "296936626eb078de644cd84e": false,
+    "442513135eb12ff5e7cef319": false,
+    "4ae8cb77cb9e02035a0df602": false,
+    "7c1da3be698a68d18779ebd4": false,
+    "d0bb1c22b1e9b017093ac7ad": false,
+    "fc75a98682ce62892779b804": true
+  },
+  "inference": {
+    "adapter": "PolicyProcessAdapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "checkpoint_path": "$CKPT",
+    "load_timeout_s": 300.0,
+    "replica_vram_bytes": {
+      "0": 0
+    },
+    "replicas": {
+      "0": {
+        "supported_benchmarks": [
+          "roboinf"
+        ],
+        "required_features": [
+          "images.head",
+          "images.left_wrist",
+          "images.right_wrist",
+          "state.joints",
+          "language.instruction"
+        ],
+        "supported_suites": {
+          "roboinf": [
+            "test",
+            "test_random"
+          ]
+        },
+        "max_batch_size": 1,
+        "supported_action_chunk_sizes": [
+          40
+        ],
+        "action_representations": {
+          "roboinf": "roboinf.joint14_absolute"
+        },
+        "observation_strides": {},
+        "step_observation_updates": [],
+        "coalesce_action_requests": false
+      }
+    },
+    "execution_contract": {
+      "benchmark": "roboinf",
+      "action_representation": "roboinf.joint14_absolute",
+      "action_representation_source": "policy",
+      "observation_stride": 1,
+      "observation_stride_source": "safe_default",
+      "step_observation_updates": false,
+      "eval_mode": "strict",
+      "active_fast_optimizations": [],
+      "image_sizes": {},
+      "canonical_observations": true
+    }
+  },
+  "policy_io": {
+    "benchmark": "roboinf",
+    "action_representation": "roboinf.joint14_absolute",
+    "action_representation_source": "policy",
+    "observation_stride": 1,
+    "observation_stride_source": "safe_default",
+    "step_observation_updates": false,
+    "eval_mode": "strict",
+    "active_fast_optimizations": [],
+    "image_sizes": {},
+    "canonical_observations": true
+  },
+  "benchmark": {
+    "adapter": "Adapter",
+    "benchmark": "roboinf",
+    "suite": "test",
+    "protocol": "roboinf-test-v1",
+    "formal": false
+  },
+  "result": {
+    "state": "complete",
+    "episodes": 8,
+    "successes": 2,
+    "failures": 6,
+    "total_steps": 4600,
+    "total_episodes": 8,
+    "success_rate": 0.25,
+    "completed_items": 8,
+    "elapsed_s": 971.0607637846842,
+    "steps_per_s": 4.7370876999206715,
+    "episodes_per_s": 0.008238413391166384,
+    "steady_steps_per_s": 4.432195537715492,
+    "steady_window": {
+      "steps_per_s": 4.432195537715492,
+      "workers": 1,
+      "measured_workers": 1,
+      "measured_items": 7,
+      "window_s": 812.2385326563381
+    }
+  },
+  "official_result": {
+    "tasks": {
+      "open_laptop": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "place_bottle": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "place_fan": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "place_via_divider": {
+        "cases": 1,
+        "TR": 1,
+        "JR": 1
+      },
+      "press_buttons": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "shake_bottle": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "stack_blocks": {
+        "cases": 1,
+        "TR": 0,
+        "JR": 0
+      },
+      "turn_switch": {
+        "cases": 1,
+        "TR": 1,
+        "JR": 0
+      }
+    },
+    "formal": false,
+    "macro_TR": 0.25,
+    "macro_JR": 0.125
+  },
+  "resources": {
+    "elapsed_s": 971.0607637846842,
+    "cpu": {
+      "cpu_cores": 0.004378973138021733,
+      "throttle_time_ratio": 0.0,
+      "throttle_period_ratio": 0.0
+    },
+    "gpu": {
+      "mean_utilization": 0.15859174001354095,
+      "peak_memory_bytes": 13112442880.0,
+      "gpu_util_avg": {
+        "0": 15.859174001354095
+      },
+      "gpu_util_max": {
+        "0": 100.0
+      },
+      "gpu_mem_mib_max": {
+        "0": 12505.0
+      }
+    },
+    "gpu_samples": 1477,
+    "host": {
+      "peak_memory_bytes": 89195896832,
+      "limit_bytes": 1288490188800
+    }
+  },
+  "recovery": {
+    "worker_failures": [],
+    "planned_recycles": 0,
+    "oom_events": 0,
+    "initial_workers_per_gpu": {
+      "0": 1
+    },
+    "final_workers_per_gpu": {
+      "0": 1
+    }
+  },
+  "autotune": {
+    "k": 1,
+    "g": 1,
+    "mode": "fixed"
+  },
+  "run_cache": {
+    "mode": "off",
+    "key": "44136fa355b3678a1146ad16f7e8649e",
+    "path": "$HOST_PATH"
+  },
+  "cuda_mps": {
+    "enabled": false
+  },
+  "eval_mode": "strict",
+  "active_fast_optimizations": []
+}

@@ -1,0 +1,16 @@
+{
+  "settings": "gripper,camera,resident",
+  "checks": [
+    {
+      "settings": "gripper,camera,resident",
+      "differences": [
+        {},
+        {}
+      ]
+    }
+  ],
+  "cases": [
+    "test:0a528a5686be466948989a74",
+    "test_random:442513135eb12ff5e7cef319"
+  ]
+}

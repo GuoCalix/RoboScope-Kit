@@ -1,0 +1,28 @@
+{
+  "item_id": "fc75a98682ce62892779b804",
+  "group_id": "place_via_divider",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "fc75a98682ce62892779b804",
+      "success": true,
+      "steps": 400,
+      "elapsed_s": 47.40793033782393,
+      "metadata": {
+        "task": "place_via_divider",
+        "case_id": "fc75a98682ce62892779b804",
+        "domain": "test",
+        "task_success": true,
+        "instruction_success": true,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "b39777a6234bdbe1e2e504746287925d6fb1cb788d83a5afc50062ca0273d966",
+        "action_count": 400,
+        "physics_steps": 34053,
+        "samples": 34054,
+        "passive_steps": 250,
+        "prediction_sha256": "06ba29fe2e1cbfd6590e30ef0428df85fa7cf41ad2690e19913c175a162432f7"
+      }
+    }
+  ],
+  "metadata": {}
+}

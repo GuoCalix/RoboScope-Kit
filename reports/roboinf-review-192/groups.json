@@ -1,0 +1,2915 @@
+[
+  {
+    "replicate": 1,
+    "arm": "A",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1781.8127872869372,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8802,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "A",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1828.3425032179803,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8994,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "B",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 984.7715900889598,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 4935,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "B",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1021.8037352031097,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 5096,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "C",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 237.53682817472145,
+    "gpu_peak_mib": 21640,
+    "gpu_samples": 1328,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "C",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 245.69219921762124,
+    "gpu_peak_mib": 21450,
+    "gpu_samples": 1365,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "D",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 236.55537248402834,
+    "gpu_peak_mib": 21898,
+    "gpu_samples": 1319,
+    "forward_histogram": {
+      "1": 152,
+      "2": 39
+    },
+    "observations": 230,
+    "batched_observations": 78,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "b80ab267551c73d1d9300fc42eaf469cf8eebe8f8de688a37c86bb5de09f1a22",
+        "prediction_sha256": "6ca99a1ef0500d6026bdb059b5b01b59a964803ef951c766a156b3705c5846d6",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "f8428c0c183f9d297c31f0669aa2c8df79a7c2473ee6f4ff83d0feddef4445dd",
+        "prediction_sha256": "5ad601c2adbcc87c127ed79b8d29ef27e29763c53e9951523f0c87082e9553a0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "6799719bb468bcd358ef8447f7d9c8921c99edc4061414b1c5f92b9624635957",
+        "prediction_sha256": "f38b30f79b0892cad8d337afd7170ba04ba7de2adfb3316b85c586fbbbb3b75e",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256",
+          "task_success",
+          "instruction_success"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3399e957c805b206c8bf4311a4509f596e9ed1742bed03308404f3098bb07c39",
+        "prediction_sha256": "239c4e7ad2e19cffa2209c9395a97feb4c61162f37a69bb7366f3ea6f4ea0bbb",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "d5ebde42939da38cfbe36c41809ceb1a92521cc68d75da5246734bd35e53b5be",
+        "prediction_sha256": "f8d793e1cf485b66273ee2fc1dad8e1b6179804d732406d4a274e57ad7fa7481",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "14484cac35bf1d930a45d1b56f6c4790af749ff69948c65131e5842255b4a694",
+        "prediction_sha256": "58f0304aa8a547b4f893a390fb6a64028dea59bd3eb20f78063c37ee517a1be7",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "f3c5a73115d978eb8f85374b51cff2e665051be33e5a66b14c651fe17ec431f6",
+        "prediction_sha256": "36f495b7bc7c4a0332a7800df9e19b95d09f8bc0cb507ec536f3c0308592e323",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "9a9272c7caa392f2464b67aefa7087893da05ff39b7a3d03351fd0c1c9c33ddc",
+        "prediction_sha256": "8fd0c4964c1d3301bc0fc12ffa16ea9f461eb3b15654f84f15b92bf77eeb2e56",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 1,
+    "arm": "D",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 232.41212876420468,
+    "gpu_peak_mib": 21726,
+    "gpu_samples": 1330,
+    "forward_histogram": {
+      "1": 174,
+      "2": 28
+    },
+    "observations": 230,
+    "batched_observations": 56,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "90c129d53c7aa832b3084be2f0f10485a97abb705d63955e5aee7aa262b4cbb3",
+        "prediction_sha256": "f51f77c9861877329f10c0df9f0827859eb1084e2b4f0faedf94cb9c9052045c",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "c72dce3a8c0667c6d6f4136a66b512e53989e26a8519877b91ce02a482ce681a",
+        "prediction_sha256": "c0b8604baa4f3e65aa320e5e7966dd0d31130ac876a2a0abb25053d398d3a666",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "07f2350311f1282d262d7bba9fa71fd510a24da83575f60a5d60e1e66e83b41d",
+        "prediction_sha256": "e0a262a7f68499540b384de03d42a87e997cc05f31173cf031a0c87d91ff30bf",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "deb4811070392cde3c6e3db22faaae7fe0fa24f692e0fb0c8103ce854adf10eb",
+        "prediction_sha256": "b19b9f71aa3cb0435f1f7c6940cdc51b21f62b65f21934721e22f08a909b9698",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "e5450b6cdd6bb90bb9a87cf110039f3386c96710b91050a41f9b876dc3de67b1",
+        "prediction_sha256": "0a276c03ce1c28ad02027f88b0fa2927b62d27366788d4ab2e42e84649a1ef0f",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "20e669da4d53fae3cb09e4ca11e7762422785010d7cfa8e1e34cb2c433335446",
+        "prediction_sha256": "758013c543add42be4fb58c2031abca542f11665c02322b36cd54b10278aa53b",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "ff000f895ba2c5b6af2c30478db62dc604c11110018425d7d3dc6c66ad20af16",
+        "prediction_sha256": "e7edddc39f0a5c9585c9714bcde521780e868c5e617d258c58aaa709fb427618",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a41960e1fb5e0caf9b4d08f50d150a638489bbb83dc89d2e7d9df26229368164",
+        "prediction_sha256": "feb57ec4ae50485e5146b9de6a73081ecbc008094ef8c64774243d92b55a35f0",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "A",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1758.5776824159548,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8650,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "A",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1822.1765799559653,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8957,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "B",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 994.5353673622012,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 5007,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "B",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1049.5490867854096,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 5249,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "C",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 239.51692754076794,
+    "gpu_peak_mib": 21556,
+    "gpu_samples": 1338,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "C",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 237.91100154817104,
+    "gpu_peak_mib": 21450,
+    "gpu_samples": 1321,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "D",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 246.40961348311976,
+    "gpu_peak_mib": 21898,
+    "gpu_samples": 1371,
+    "forward_histogram": {
+      "1": 148,
+      "2": 41
+    },
+    "observations": 230,
+    "batched_observations": 82,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "bcb13aea4aaba06ae2a7e22a700e7dccf4794904e776ec2213be09df601f324e",
+        "prediction_sha256": "f48158f2c0c13c6ee97e05c8200572a0dad0be60558efbebd0b9e470a6282c67",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "183e8ad7e72b896fdd60654518cda2d023877f1100313890da79d9555e308176",
+        "prediction_sha256": "54dc9fb060a9e9dec865edfbb44f8283b980b6e0017219f4fc85b6a5fba0cf4f",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "06655648f677c0f7cd53ab3c5ef5d932be592bcdae5f946032435b75eb2040be",
+        "prediction_sha256": "275163cce1ef0925550c0f5d88c4d99d6583738f65be614249acbd6fdc2c8da5",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256",
+          "task_success",
+          "instruction_success"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "4b8b17b74f7f11714432c1b021df1dc5dce5b38120f6840146b81d4f3c7fb55b",
+        "prediction_sha256": "75e4c2c175c68ebfa055cda999e2d6656fbe97a8fd01c9bc95eb8a06fec9d54c",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "d465dbdce7db20e2b455b17fcd83abf05723cc61897bf88d665323217c3c5c73",
+        "prediction_sha256": "132d5ca1e5e93ef8e7cad0fd4d35aaf4f57f91bca0cc07547b7cbcc08dd5fa84",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "a327d2b899874b93628ca6a4bb680ae369cbf87e75b72781b10917cdddd41ed8",
+        "prediction_sha256": "b6eae6067bf98abbebe0ec2aa47de57df10e700912713f41ee02c205980a72fa",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ba963d2ea0c190053e72529912bbb2a65fad91c7f5ca6cbcca089c98498605c1",
+        "prediction_sha256": "5b3c46276ae50c82b8c710598a8f562f78f49305eb1c26cb0ace8d20d8f0dfb2",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "c8746ca76160c3e3e52c534a7d773c5812b2c487d84c37e210d521e3d5aaa046",
+        "prediction_sha256": "06ba29fe2e1cbfd6590e30ef0428df85fa7cf41ad2690e19913c175a162432f7",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 2,
+    "arm": "D",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 230.15556637058035,
+    "gpu_peak_mib": 21814,
+    "gpu_samples": 1343,
+    "forward_histogram": {
+      "1": 150,
+      "2": 40
+    },
+    "observations": 230,
+    "batched_observations": 80,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "68e1a0f1577a5daa38367340e625332cf7ae23563041805ebb29f445fe7d2ede",
+        "prediction_sha256": "e43279172361c002b786e419dda9bb515f7fb7db476f3e694f0c7b8bd6fec7f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "484ee28a9087c2a5774f9682bccf1ed735d5566525de50fe7608299b0c72cdf6",
+        "prediction_sha256": "dcf6aeb77ae5fff34023be85157ac775dfb52cf4892e1a856109a0671e163905",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "eec60883fdee622b9896dbc763c0dccdfb8d1feda66a519bd614ab3237999daf",
+        "prediction_sha256": "6e70edbf2b17bac077e06b5501773b85fb69d52e54f88afbec6d8f0f3b976284",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256",
+          "task_success",
+          "instruction_success"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "fb4687a475fd37e279e9340123e4440b47f2c33d7a3f280d603ec44954908853",
+        "prediction_sha256": "289a7386f9bf68f9b5479dabdb1c67dfce1e05f738e4139023ff9e08f83bfdf1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "b7f7b5a1db1dd5519d1d92ce03bd2a25b7caeb64e6a8161d3da033e39266a933",
+        "prediction_sha256": "2e80a04ffe64580194ba54c24c7fa9a60fab54724d2d5a7a38fa695a028b8740",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "57fcaf231544467d7515f7e0a2e2b77d2235e812f8dad95799c9ccce84cf6aa9",
+        "prediction_sha256": "95227b2c5adebad8b8d5d22dceb075fa98a57e7396d02e79eae04c201d4a7f22",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "852ba93421b3d202fbe69000f3f6bd6d345c4a01b57125897b497f5a33bd7467",
+        "prediction_sha256": "5cadaf6e587be4a65a617a9cf69aeb2662e248c9cc57812ac4d4c4ec51069c6c",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "2f760f4187181097574472071ab5cfe4778a73ce7f88020b4722a6551713f548",
+        "prediction_sha256": "eb78404ae1ac8f79b94f07973b596dd7d63197c001e9a0e9c65587160fffaa87",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "A",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1770.3614945751615,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8702,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "A",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1826.1762842396274,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 8982,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "B",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 970.5597258801572,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 4878,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "B",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "14715ba4283573e2a3c4455d",
+      "296936626eb078de644cd84e",
+      "442513135eb12ff5e7cef319",
+      "4ae8cb77cb9e02035a0df602",
+      "7c1da3be698a68d18779ebd4",
+      "d0bb1c22b1e9b017093ac7ad",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 1008.3766970052384,
+    "gpu_peak_mib": 12505,
+    "gpu_samples": 5048,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "C",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 236.6575218513608,
+    "gpu_peak_mib": 21640,
+    "gpu_samples": 1314,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "76848ef57d09b82e0929f8df6b018f818ee696b9f12ab335ae49a4932ddfdb98",
+        "prediction_sha256": "6a20e8bfce12c97817d110d0375a27674b423203e9f778a84f90fe9bb186da15",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "e785bf4cd289a09fc991fbf491c4ceedb5f2cf88a82ddd3fa4997889769965ab",
+        "prediction_sha256": "b79656a1ae851241bccfda0f9e6fc39bdf69c917dfe61cfa65ef16bf06d00034",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "947da9bbec589ddd0c054ef0b96c241baa33dc2eb3451132d687a2e237a1c99e",
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "3b2a5b9dd122ea7371e09bb2cd17bb5742880a4083d7cd5591b79ccf8fe0cb74",
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "27a1121748816fcc05f9d555fee734b01de858cc47d450e5063af589ae44037c",
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7",
+        "task_success": true,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "72031b819a529abb25471ac1a76ea6e22ef6210a99dceb1dc9b59ec98f1a12d9",
+        "prediction_sha256": "3531db6182913c3a64e4ebe325de59696be2e3cb5f623cbbd880771e5342107e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "b4b6df8ddae72fc4b5ad667f79bb741621f370f0742569dd9f45488d56233cbd",
+        "prediction_sha256": "f0a82b3fb70a29d3a6244866e9c466a7368453039ea551642a9a834c40bd4ecf",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "ec67d9aeb37f49aedcf16fd7564622518d5b18cb62093f8bf8425afae7ad3fc2",
+        "prediction_sha256": "35d9c83f5102c3c4ec1e87a39f386e34ed59a3b9924456d00b42f45bd26a46d4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "C",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 234.00443190569058,
+    "gpu_peak_mib": 21556,
+    "gpu_samples": 1312,
+    "forward_histogram": {
+      "1": 230,
+      "2": 0
+    },
+    "observations": 230,
+    "batched_observations": 0,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "ce139318c723a11dc4dd43834063623bfa551b73ef1f65c4c3549e6c7369b6ac",
+        "prediction_sha256": "08b437341a01cc92049aca3d5f27d45f135ad1dbff2f62349c697ac23f8380b0",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "d640fc9be4e3db12b0e2fdf87047febd0bb41c67aef644568714077b1eb4c722",
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "23cd4e833eb7c5ba7b1aa6b0943b171492dd36f36843d973e622670bee39b6a1",
+        "prediction_sha256": "b524b8a2e411878d98acf683dd44506b2f95d287501f160064b99eafd5d17c72",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "c2bff9f82c6e96ac619b161f9e436a16ffa40143c96548781f93ce1a075db901",
+        "prediction_sha256": "ad5ad7c8c4f333d29064cdeff46562eab93f2d8772ec1b70225525f98f49f5b1",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "db563ad92ac12e0cdf76a03325008ceecd561250fea0c17f763f51492eee5c9d",
+        "prediction_sha256": "34bf950b55297a6fb710654edaef0bed190be0e0877aa1cc510c880b422daea5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "a968db60d13c89199785f6ca35f37831406fdd39f1ec2a32085ce0f92473acfb",
+        "prediction_sha256": "29527a095420a8b22b25ad0f199c282b149b1e2cbd8d439ddb11d3edf414ef31",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "9735d761a4ea325f044d8b4f4923baeb53e5be989bdbc531af2b95ecedc5d94a",
+        "prediction_sha256": "b5dcfa4ecbe72443c4695c4a5ce8c7d9507ac6411c77388a33f4ea2c81448d8d",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": []
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "fb409a3f352730e2be790b4218e2d180a3acf0ae62f3412e022c7ace60645c08",
+        "prediction_sha256": "ef47f982e743d72b71024dd2f92057c25c7c21c78e98f5d759e135e8b095cff4",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": []
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "D",
+    "suite": "test",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 244.57492925878614,
+    "gpu_peak_mib": 21814,
+    "gpu_samples": 1364,
+    "forward_histogram": {
+      "1": 152,
+      "2": 39
+    },
+    "observations": 230,
+    "batched_observations": 78,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test",
+        "action_count": 1000,
+        "actions_sha256": "27b7277b360d45a7f2013803268286814c9cdc548452ca95b2b24c34a0629e6e",
+        "prediction_sha256": "2344ca9ce723141ff8896623ef0b791363566f2b3b9bf2aa24ed978aaf17e654",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "b90d62d96947a6008a05f0dd9d96bd50d1bbc401ede8cf20d16543f83b4beb02",
+        "prediction_sha256": "74778a0cd5d6900fdea6bd4b14da68bfac56120e3bea20498bc6d1945faf0a47",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test",
+        "action_count": 700,
+        "actions_sha256": "b53fbe436ccc4c90371f82263416e07f6607c03bade5fd6e90833e241e8d9f52",
+        "prediction_sha256": "260d024668ce196689c53f9d68c05e0e662c94be48def13bdace3a35fd4fee9f",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test",
+        "action_count": 600,
+        "actions_sha256": "964695bb373214d4f07879d59885eaaf9736b12663da09f63d8eca94476aff1a",
+        "prediction_sha256": "7c58bf6fab2ac03d81582f860d632a64ad5ab0152d512d1fea46b4b13ff97873",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "7fb2fb04612c2cfaf37657d876b2f371b25ef9185e3182b91500badd0bf4cbee",
+        "prediction_sha256": "d8d8031caf461eeb599d0411b3fdb1007e8755f215952d8601b344e8732101b7",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256",
+          "task_success"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "24bbf48fea184661d86932eb52fb4a1264acfd7d6a481e8d873ecab6f351bab5",
+        "prediction_sha256": "81cde7e4545fa379b746c3959faa8ad147505daa69b470c97129f9e8c91157c5",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "a0cda9a7da0c38ebdac97bcc8a6ce30a699c9641b7643ac56dfb64157f8125cd",
+        "prediction_sha256": "2287643e4aad08119c9985cfe3c8022d15b38bf139e78a0a0f73e3a81405879e",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test",
+        "action_count": 400,
+        "actions_sha256": "11f0ba37d81c502c4776e2c247dc42bbccd3b95141c12eda8ce9a794c4262278",
+        "prediction_sha256": "a4e8faa4cb5863dc34e4be264e5191898d458a56c0684f09251e3443bc52cec5",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      }
+    ]
+  },
+  {
+    "replicate": 3,
+    "arm": "D",
+    "suite": "test_random",
+    "cases": 8,
+    "planned_order": [
+      "0a528a5686be466948989a74",
+      "296936626eb078de644cd84e",
+      "4ae8cb77cb9e02035a0df602",
+      "d0bb1c22b1e9b017093ac7ad",
+      "14715ba4283573e2a3c4455d",
+      "442513135eb12ff5e7cef319",
+      "7c1da3be698a68d18779ebd4",
+      "fc75a98682ce62892779b804"
+    ],
+    "evaluation_s": 243.28488612407818,
+    "gpu_peak_mib": 21726,
+    "gpu_samples": 1358,
+    "forward_histogram": {
+      "1": 160,
+      "2": 35
+    },
+    "observations": 230,
+    "batched_observations": 70,
+    "rows": [
+      {
+        "case_id": "0a528a5686be466948989a74",
+        "task": "stack_blocks",
+        "domain": "test_random",
+        "action_count": 1000,
+        "actions_sha256": "1144a8b0a642e7f08b388a44b59a03716649af1792831ff1c3ce2df96d3306d7",
+        "prediction_sha256": "9716292d0d0b6360ad0edfb481a1bb794a5eba3406755e413765a41d641effc3",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "296936626eb078de644cd84e",
+        "task": "shake_bottle",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "6d04b30f019f37ec3d557c4ff3e427bfdfba61a28ef36035459981a847e09466",
+        "prediction_sha256": "63eed64cabbd922fe9125dfc511b7c147603e93715547096a7b8b1520215e545",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "task": "open_laptop",
+        "domain": "test_random",
+        "action_count": 700,
+        "actions_sha256": "74867e7e622ca55de2828fba133d46f4c2ee0b995576f53b05e7eefb456d7e0b",
+        "prediction_sha256": "031adb0bbf83a1d7452c82deeb991934ea9a2830de793e66e804d286042463b5",
+        "task_success": true,
+        "instruction_success": true,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "task": "press_buttons",
+        "domain": "test_random",
+        "action_count": 600,
+        "actions_sha256": "b1a574255c0ccbfd995ce8a18af6ca288fd7e9a6db49b808a6cba4bf3515b88d",
+        "prediction_sha256": "f9dd0ed48beb49505011a7e3dd3650cb1c772e2bfb2c5a2a29c548e0e32b8bdb",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "14715ba4283573e2a3c4455d",
+        "task": "turn_switch",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "8cfbe9883c99e095a3b9365ec91b51df96ddb65b2537e7fa6e405e709d4f4776",
+        "prediction_sha256": "1e753084542d270ca240b60b2ad21ca84e7f926360685bcc5b800ec6df2b2569",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "442513135eb12ff5e7cef319",
+        "task": "place_bottle",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "12344c758bbcdb5a2d73330030c46695230ac912fb4d98c58b56e0b4b8ddf3c2",
+        "prediction_sha256": "39c45d81d36848a2860ac157b551f758bdc3dc8e0d04882a6667fea33600c971",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "7c1da3be698a68d18779ebd4",
+        "task": "place_fan",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "f42136a177843878bebdb1eaaafdf3341f5288577cb625d13fcdf654551cccbd",
+        "prediction_sha256": "14aeb15e54e752e08a92baa7e3b188d71281e9525c0e521a5f89f828b788aaa7",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256"
+        ]
+      },
+      {
+        "case_id": "fc75a98682ce62892779b804",
+        "task": "place_via_divider",
+        "domain": "test_random",
+        "action_count": 400,
+        "actions_sha256": "28e8371986a381ce59f0e344b1eccf94e0ab516e40812a48d48399b14ca16461",
+        "prediction_sha256": "af43f1530542ddc3a32ad708b9aa2111568563fd75fe2d9bdd414816a508b198",
+        "task_success": false,
+        "instruction_success": false,
+        "differs_from_strict": [
+          "actions_sha256",
+          "prediction_sha256",
+          "task_success",
+          "instruction_success"
+        ]
+      }
+    ]
+  }
+]

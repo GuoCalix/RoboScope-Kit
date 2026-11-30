@@ -1,0 +1,22 @@
+{
+  "item_id": "d0bb1c22b1e9b017093ac7ad",
+  "group_id": "press_buttons",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "d0bb1c22b1e9b017093ac7ad",
+      "success": false,
+      "steps": 600,
+      "elapsed_s": 233.9488274687901,
+      "metadata": {
+        "task": "press_buttons",
+        "case_id": "d0bb1c22b1e9b017093ac7ad",
+        "domain": "test",
+        "task_success": false,
+        "instruction_success": false,
+        "prediction_sha256": "4bf7a5d663b050b29bc9df842e0dccdbb696f944674b00bcc7e5144e922974f0"
+      }
+    }
+  ],
+  "metadata": {}
+}

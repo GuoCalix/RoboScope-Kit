@@ -1,0 +1,22 @@
+{
+  "item_id": "14715ba4283573e2a3c4455d",
+  "group_id": "turn_switch",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "14715ba4283573e2a3c4455d",
+      "success": true,
+      "steps": 400,
+      "elapsed_s": 198.52741298405454,
+      "metadata": {
+        "task": "turn_switch",
+        "case_id": "14715ba4283573e2a3c4455d",
+        "domain": "test",
+        "task_success": true,
+        "instruction_success": false,
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7"
+      }
+    }
+  ],
+  "metadata": {}
+}

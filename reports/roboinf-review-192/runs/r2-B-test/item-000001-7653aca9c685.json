@@ -1,0 +1,28 @@
+{
+  "item_id": "14715ba4283573e2a3c4455d",
+  "group_id": "turn_switch",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "14715ba4283573e2a3c4455d",
+      "success": true,
+      "steps": 400,
+      "elapsed_s": 112.47045357804745,
+      "metadata": {
+        "task": "turn_switch",
+        "case_id": "14715ba4283573e2a3c4455d",
+        "domain": "test",
+        "task_success": true,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "8dd137046a59534184c3b890b1678d47e2f7f586e79b958bd7dcc2d00af60b38",
+        "action_count": 400,
+        "physics_steps": 28881,
+        "samples": 28882,
+        "passive_steps": 250,
+        "prediction_sha256": "0d5e8f9e474133f9318f41f04bedc4c8afe27c27256ddd76c971e360b2a78cf7"
+      }
+    }
+  ],
+  "metadata": {}
+}

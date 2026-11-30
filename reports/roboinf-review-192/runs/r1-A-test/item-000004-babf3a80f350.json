@@ -1,0 +1,22 @@
+{
+  "item_id": "4ae8cb77cb9e02035a0df602",
+  "group_id": "open_laptop",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "4ae8cb77cb9e02035a0df602",
+      "success": false,
+      "steps": 700,
+      "elapsed_s": 257.202668488957,
+      "metadata": {
+        "task": "open_laptop",
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "domain": "test",
+        "task_success": false,
+        "instruction_success": false,
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251"
+      }
+    }
+  ],
+  "metadata": {}
+}

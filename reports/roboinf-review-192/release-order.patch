@@ -1,0 +1,28 @@
+diff --git a/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/factory.py b/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/factory.py
+index 15d627c..78e398f 100644
+--- a/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/factory.py
++++ b/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/factory.py
+@@ -27,10 +27,7 @@ class Adapter:
+         self.suite = suite
+ 
+     def work_items(self):
+-        budgets = self.manifest.benchmark_protocols["roboinf"]["task_budgets"]
+-        # Select cases in release order first. Change only their dispatch order.
+-        rows = sorted(self.rows, key=lambda r: -budgets[r["task"]])
+-        return [WorkItem(i, r["case_id"], r["task"], {}, 1) for i, r in enumerate(rows)]
++        return [WorkItem(i, r["case_id"], r["task"], {}, 1) for i, r in enumerate(self.rows)]
+ 
+     def metadata(self):
+         return {
+diff --git a/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/worker.py b/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/worker.py
+index 0785986..6e9ff9c 100644
+--- a/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/worker.py
++++ b/packages/roboscope-kit/src/roboscope_kit/runtime/benchmarks/roboinf/worker.py
+@@ -94,7 +94,6 @@ def main():
+         WorkerLoop(
+             worker_id=args.worker_id, queue_dir=args.queue_dir, state_dir=args.state_dir,
+             poll_interval_s=0.05,
+-            prefer_previous_group=False,
+         ).run(evaluate)
+ 
+ 

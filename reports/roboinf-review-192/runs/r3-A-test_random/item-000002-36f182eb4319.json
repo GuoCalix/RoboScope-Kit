@@ -1,0 +1,22 @@
+{
+  "item_id": "296936626eb078de644cd84e",
+  "group_id": "shake_bottle",
+  "worker_id": 0,
+  "records": [
+    {
+      "record_id": "296936626eb078de644cd84e",
+      "success": false,
+      "steps": 700,
+      "elapsed_s": 257.4653999330476,
+      "metadata": {
+        "task": "shake_bottle",
+        "case_id": "296936626eb078de644cd84e",
+        "domain": "test_random",
+        "task_success": false,
+        "instruction_success": false,
+        "prediction_sha256": "7819011ad3296eaaffedd4ff5e77b840da574dae8fb671d8923bf0bb214fe2f5"
+      }
+    }
+  ],
+  "metadata": {}
+}

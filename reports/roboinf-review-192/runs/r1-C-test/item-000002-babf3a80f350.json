@@ -1,0 +1,28 @@
+{
+  "item_id": "4ae8cb77cb9e02035a0df602",
+  "group_id": "open_laptop",
+  "worker_id": 2,
+  "records": [
+    {
+      "record_id": "4ae8cb77cb9e02035a0df602",
+      "success": false,
+      "steps": 700,
+      "elapsed_s": 163.8936479780823,
+      "metadata": {
+        "task": "open_laptop",
+        "case_id": "4ae8cb77cb9e02035a0df602",
+        "domain": "test",
+        "task_success": false,
+        "instruction_success": false,
+        "protocol": "roboinf.paper_table.origin_archive.v2",
+        "metric_spec_hash": "8fca5157412c96b774167c1a5991074e605acf3211d1f595e600c2fb5929256f",
+        "action_count": 700,
+        "physics_steps": 45918,
+        "samples": 45919,
+        "passive_steps": 250,
+        "prediction_sha256": "a5e39f70d44c031a1e3427b3f5e6303220b2ad932c33920021bf56b4b40b0251"
+      }
+    }
+  ],
+  "metadata": {}
+}
