@@ -606,6 +606,55 @@ def test_build_runs_the_script_and_registers_the_runtime(home, monkeypatch):
     assert failed == cli.EXIT_FAILED
 
 
+def test_build_roboinf_runs_its_script_without_user_supplied_assets(home, monkeypatch):
+    monkeypatch.setattr(cli.shutil, "disk_usage", lambda path: SimpleNamespace(free=10**12))
+    monkeypatch.delenv("ROBOINF_ASSETS", raising=False)
+    calls = []
+
+    def run(command, env, check):
+        calls.append(command)
+        return SimpleNamespace(returncode=0)
+
+    assert cli.command_build(_parse("build", "roboinf", str(home / "ri")), run=run) == cli.EXIT_OK
+    assert Path(calls[0][1]).parent.name == "roboinf" and calls[0][2] == str(home / "ri")
+    assert cli.registered_runtimes() == {"roboinf": str(home / "ri")}
+    script = cli.build_script(BenchmarkName.ROBOINF).read_text(encoding="utf-8")
+    robotwin = cli.build_script(BenchmarkName.ROBOTWIN).read_text(encoding="utf-8")
+    archives = ("background_texture", "embodiments", "objects")
+    pinned = [line for line in script.splitlines() if line.split(" ")[0] in archives]
+    assert len(pinned) == 3  # The same archives and digests as the RoboTwin runtime.
+    for line in pinned:
+        archive, _size, sha256 = line.split()
+        assert f"{archive}) expected_sha256={sha256} ;;" in robotwin
+    revision = "3dc3b798668feb99ac61cc9086d84cbcc3d79186"
+    assert revision in script and f'ASSETS_REVISION="{revision}"' in robotwin
+
+
+def test_build_tells_the_script_where_registered_runtimes_are(home, monkeypatch):
+    monkeypatch.setattr(cli.shutil, "disk_usage", lambda path: SimpleNamespace(free=10**12))
+    cli.register_runtime(BenchmarkName.ROBOTWIN, _runtime(home / "robotwin-runtime"))
+    cli.register_runtime(BenchmarkName.LIBERO, home / "removed")
+    seen = {}
+
+    def run(command, env, check):
+        seen.update(env)
+        return SimpleNamespace(returncode=0)
+
+    assert cli.command_build(_parse("build", "roboinf", str(home / "ri")), run=run) == cli.EXIT_OK
+    assert seen["ROBOSCOPE_RUNTIME_ROBOTWIN"] == str(home / "robotwin-runtime")
+    assert "ROBOSCOPE_RUNTIME_LIBERO" not in seen
+    script = cli.build_script(BenchmarkName.ROBOINF).read_text(encoding="utf-8")
+    assert "$ROBOSCOPE_RUNTIME_ROBOTWIN/RoboTwin/assets" in script
+
+
+def test_build_scripts_read_only_the_shipped_benchmarks_tree():
+    """A shipped script may reach a sibling benchmark's files, which the wheel carries too."""
+
+    script = cli.build_script(BenchmarkName.ROBOINF)
+    assert "$src/../robotwin/roboscope_robotwin_launcher.py" in script.read_text(encoding="utf-8")
+    assert (script.parent.parent / "robotwin" / "roboscope_robotwin_launcher.py").is_file()
+
+
 def test_every_buildable_benchmark_has_a_script():
     for benchmark in cli.BUILDABLE_BENCHMARKS:
         assert cli.build_script(benchmark).is_file()
@@ -750,8 +799,7 @@ def test_build_scripts_check_their_own_benchmark():
         if "-m roboscope_kit check" in text:
             assert f"-m roboscope_kit check {benchmark.value} " in text
             found.add(benchmark)
-    # RoboInF's build script ends without a self-test; its README runs the check separately.
-    assert found == built - {BenchmarkName.ROBOINF}
+    assert found == built
 
 
 @pytest.mark.parametrize("argv", [

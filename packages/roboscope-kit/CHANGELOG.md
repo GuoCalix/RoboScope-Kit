@@ -2,6 +2,23 @@
 
 Platform-only release notes from earlier versions are omitted; other changes relevant to the Kit are retained.
 
+## 0.10.0b2 - 2026-11-30
+
+- `roboscope build roboinf <install-dir>` builds the RoboInF runtime from the script shipped in the package and
+  registers it, so `roboscope check roboinf` and `roboscope eval roboinf` find it without `--benchmark-manifest`.
+- The RoboInF build script downloads the RoboTwin assets itself, at the revision and digests the RoboTwin runtime
+  pins, and expands their planner configurations. `ROBOINF_ASSETS` is now optional and links an existing assets
+  directory instead of downloading. Re-running the build on an existing directory keeps every finished step
+  and resumes an interrupted archive download.
+- When a RoboTwin runtime is registered, the RoboInF build takes the assets from it instead of downloading
+  them: `roboscope build` passes each registered runtime to the build script as
+  `ROBOSCOPE_RUNTIME_<BENCHMARK>`, and the script copies the three asset directories with hard links.
+- The RoboInF build checks its tools before it starts (Python 3.10, `git`, `curl`, `unzip`, a CUDA compiler),
+  checks that linked assets have expanded planner configurations, shows download progress on a terminal, and
+  ends with the self-test.
+- Pin `setuptools==80.9.0` in the RoboInF simulator environment. SAPIEN 3.0.0b1 imports `pkg_resources`, which
+  the previously pinned 84.0.0 no longer ships, so the built runtime failed its self-test at `import sapien`.
+
 ## 0.10.0b1 - 2026-11-30
 
 - `roboscope eval --policy` takes the command that starts the Policy, as typed in a terminal, and is the only
