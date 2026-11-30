@@ -1,0 +1,30 @@
+{
+  "kit_commit": "751e2614b1954862174f06b5c70eb33698816835",
+  "package_source": "fixed",
+  "terminal": {
+    "at": "2026-11-30T12:21:09.013516+00:00",
+    "status": "complete",
+    "passed": [
+      "fixed-build-and-check"
+    ]
+  },
+  "process_exits": {
+    "kit_commit": "751e2614b1954862174f06b5c70eb33698816835",
+    "build_exit": 0,
+    "check_exit": 0,
+    "finished_at": "2026-11-30T12:21:08+00:00"
+  },
+  "source_sha256": {
+    "build-runtime.sh": "18a0aac3602c817b484de5aac1ab658d0dea211797b487edb6096d0301bb0df2",
+    "requirements-sim.txt": "4c1368c16c8bb25bf35c018d4a5b0bda74cf78adfd32f1839b32c49def1be24d",
+    "constraints-sim.txt": "0e148f1cea98af69c49f8481d873be0e21adde0bda32738c3b62a147d3fa0134",
+    "benchmark-manifest.json": "1c256de7c192498782cae92b9024641dc0fcdc7a65f9e6c8ce05eda6e9816f7c"
+  },
+  "self_test": {
+    "benchmark": "roboinf",
+    "reset_and_render": {
+      "test": "000c5ac02dccd3517e366d08",
+      "test_random": "000c5ac02dccd3517e366d08"
+    }
+  }
+}

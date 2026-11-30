@@ -1,0 +1,10 @@
+{
+  "build_exit": 0,
+  "at": "2026-11-30T12:06:40.854964+00:00",
+  "check_exit": 1,
+  "status": "error",
+  "observed_at": "2026-11-30T12:06:41.413035+00:00",
+  "kit_commit": "9c172a83750652ce24579f8d65fae4137f089872",
+  "setuptools": "84.0.0",
+  "error": "ModuleNotFoundError: No module named 'pkg_resources'"
+}
